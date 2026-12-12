@@ -458,8 +458,16 @@ A stays first in every case tested in [rice.md](rice.md). **The roadmap follows 
 
 ### What was produced
 
-- **[prototype.html](prototype.html):** a clickable before and after flow. "Before" describes the live add-on screen in a generic style. "After" shows the outcome table, the coupon reminder (next) and Late refund help (later), with the review numbers behind each choice. The refund screens, dates, charges and case details are made-up examples.
+- **[prototype.html](prototype.html):** a one-page case study with clickable before and after screens. "Before" describes the live add-on screen in a generic style. "After" shows the outcome table, the coupon reminder (next) and Late refund help (later), with the review numbers behind each choice. The refund screens, dates, charges and case details are made-up examples.
 - **[PRD.md](PRD.md):** the roadmap, problem, current state, solution, metrics, A/B test, rollout, stakeholders and risks, plus a plan for 5 user interviews. The interviews have not been done yet. The plan says what to do if they disagree with the reviews.
+
+### Design choices in the prototype page
+
+- **It reads as a case study, top to bottom.** Problem, today's screen, the redesign, what we'd measure, roadmap. A reader sees why the feature exists before trying it, and each section answers the question the last one raises.
+- **Numbered callouts replace a sidebar.** Each number sits on the exact part of the screen it describes, so the reason and the design are seen together. Red numbers mark the three gaps today, and navy numbers mark the design choices that answer them. Choosing a callout opens the screen it describes.
+- **The look comes from Indian railway tickets and timetables.** Off-white paper, navy ink, thin rules, and a dashed tear line with punched notches between sections. The roadmap is drawn as a route, and its last stretch is dashed because that idea isn't confirmed yet. It suits the subject without copying any app's branding.
+- **Each colour has one job.** Green is only for money, amber only for coupons, and red only for warnings. The main complaint is about what comes back as money and what comes back as a coupon, so the colours keep the two apart on every screen. Labels say the same thing in words, so nothing depends on colour alone.
+- **Type and layout stay simple and easy to read.** A serif for headings, the device's own sans-serif for text, and monospace only for reference-style numbers, with nothing to download. Text contrast is at least 5.6 to 1, keyboard focus is visible, and on a phone the callouts move below the screen they describe.
 
 ### Two choices in the A/B test
 
