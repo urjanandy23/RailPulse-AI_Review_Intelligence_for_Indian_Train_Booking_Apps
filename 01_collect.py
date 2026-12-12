@@ -4,7 +4,7 @@
 Input:  none (downloads from Google Play)
 Output: data/reviews_raw.csv     (all fetched reviews, git-ignored)
         data/reviews_clean.csv   (all cleaned reviews + week column)
-        data/reviews_sample.csv  (up to 1,500 cleaned reviews per app, stratified by week, RailYatri 2026 only;
+        data/reviews_sample.csv  (up to 1,000 cleaned reviews per app, stratified by week, RailYatri 2026 only;
                                   tagged in 02_tag.py)
 Run:    python 01_collect.py
 """
