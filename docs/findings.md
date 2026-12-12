@@ -78,3 +78,48 @@ The five findings are the five largest themes that name a specific problem. ("Ge
 > "the user id was already verified but still the error shown as user id not verified"
 
 **What this means for the product:** users fail after they have already chosen a train. Checking the IRCTC login before the booking starts would move the failure to where it costs less.
+
+---
+
+## Refund deep-dive
+
+Finding 4 shows that refunds are ixigo Trains' largest pain point. This section splits those **119** reviews, and RailYatri's **67** for comparison, by reason. Each review has one **main** reason. Many name more than one, so the "mentioned" columns count every review that raises the reason, and they add up to more than 100%.
+
+| Sub-reason | ixigo: main | ixigo: mentioned | RailYatri: main | RailYatri: mentioned |
+|---|---|---|---|---|
+| **Add-on terms differ from what the user expected** (2X or 1X instead of 3X, part paid as a coupon, fee not refunded) | **58 (48.7%)** | 69 (58.0%) | 12 (17.9%) | 14 (20.9%) |
+| **Normal refund late or not received** | **37 (31.1%)** | 43 (36.1%) | **38 (56.7%)** | 41 (61.2%) |
+| **Coupon expired, unusable or restricted** (7-day window, same passenger, tatkal; includes cashback and wallet balances) | 13 (10.9%) | 29 (24.4%) | 1 (1.5%) | 1 (1.5%) |
+| **Refund denied or reduced by a rule** (RAC, partly confirmed ticket, cancellation charges) | 10 (8.4%) | 21 (17.6%) | 13 (19.4%) | 20 (29.9%) |
+| **Other** | 1 (0.8%) | 1 (0.8%) | 3 (4.5%) | 3 (4.5%) |
+| **Total** | **119** | | **67** | |
+
+### What the numbers show
+
+- **ixigo: add-on terms come first.** Nearly half of its refund reviews are mainly about a paid add-on that gave less than the user expected, or in another form. About 15 of these 58 name the add-on without saying what went wrong (counted by reading). Without them it is 43, still more than the 37 about late refunds, but the gap is small.
+- **Coupon limits rarely stand alone.** Of the 29 ixigo reviews that mention them, 24 also mention the add-on terms.
+- **Partly confirmed tickets come up rarely.** Only 2 ixigo reviews describe an add-on that paid nothing because part of the ticket was confirmed (counted by reading).
+- **Late refunds are a separate group.** 35 of the 43 ixigo reviews that mention them say nothing about add-ons or coupons. 5 of the 37 with this main reason are about flights, hotels, buses or food, not trains.
+- **RailYatri's order is different.** Late or missing refunds lead (56.7%), and its add-on complaints are often about paid "free cancellation".
+
+### What this means for the product
+
+For ixigo Trains, the numbers support leading with **Refund outcomes at checkout**: one table, before payment, showing money back, coupon and add-on fee lost for every outcome. A refund tracker for late refunds comes second, and coupon limits support only a simple expiry reminder. See the [PRD](PRD.md), which also describes what the live app showed on 12 December 2026.
+
+### Short excerpts
+
+| Sub-reason | What users wrote |
+|---|---|
+| Add-on terms | "when ticket will not conferm and automatic cancelled then refund was 1x only" (ixigo Trains)<br>"refunded only the railway fare and kept its additional charges" (ixigo Trains) |
+| Late or not received | "my refund for cancelled booking not received even after 1 month" (ixigo Trains)<br>"ticket cancel 5days ago not credited my account" (RailYatri) |
+| Coupon limits | "2x return amount deposited in App wallet which can't be use after 7 days" (ixigo Trains)<br>"going to claim coupon not able to claim" (ixigo Trains) |
+| Denied or reduced | "irctc gives full refund of rac ticket but ixigo gave 0 refund for my ticket" (ixigo Trains)<br>"₹120 was deducted as railway cancellation charges, even though the train itself was cancelled" (ixigo Trains) |
+| Other | "discount shown, but not applied" (RailYatri)<br>"You want to cancel server down no help" (RailYatri) |
+
+### How reliable this is
+
+- **Method:** `06_refund_deep_dive.py` labelled the reviews with the same Gemini model as the main tagging, using five fixed reasons.
+- **Check:** for 20 random reviews (14 ixigo Trains, 6 RailYatri), labels were set by reading each review before the model ran. The **main reason matched on 15 of 20 (75%)**. In 4 of the 5 mismatches, the model had listed the same reason as its second one, so the difference was which came first.
+- **What that means:** this is less accurate than the journey stages, and 20 reviews is a small check. Treat the counts as approximate. "Mentioned" counts for denied refunds look a little high, because the model sometimes added that reason to add-on complaints.
+- **Difference from finding 4:** finding 4 counted keywords ("at least 60" mention an add-on or coupon). Here the model read each review and found **74**, including ones in Hindi or written as "3×".
+- These are users' own accounts. We can't see the refund records or the terms each user was shown.

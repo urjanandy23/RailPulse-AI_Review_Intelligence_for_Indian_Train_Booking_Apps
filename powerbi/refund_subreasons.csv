@@ -1,0 +1,11 @@
+app,sub_reason,reviews,pct_of_refund_reviews,reviews_mentioning,pct_mentioning
+ixigo Trains,addon_terms,58,48.7,69,58.0
+ixigo Trains,coupon_limits,13,10.9,29,24.4
+ixigo Trains,refund_late,37,31.1,43,36.1
+ixigo Trains,refund_denied,10,8.4,21,17.6
+ixigo Trains,other,1,0.8,1,0.8
+RailYatri,addon_terms,12,17.9,14,20.9
+RailYatri,coupon_limits,1,1.5,1,1.5
+RailYatri,refund_late,38,56.7,41,61.2
+RailYatri,refund_denied,13,19.4,20,29.9
+RailYatri,other,3,4.5,3,4.5

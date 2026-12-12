@@ -27,6 +27,7 @@ flowchart LR
 | Tag | `02_tag.py` | `data/reviews_tagged.csv` |
 | Evaluate | `03_make_eval_sheet.py`, `04_score_eval.py` | `data/eval_sheet.csv`, `docs/eval_results.md` |
 | Analyse | `05_analyse.py` | `powerbi/*.csv`, `docs/findings.md` |
+| Refund deep-dive | `06_refund_deep_dive.py` | `powerbi/refund_subreasons.csv`, "Refund deep-dive" in `docs/findings.md` |
 | Propose | (written by hand) | `docs/rice.md`, `docs/PRD.md`, `docs/prototype.html` |
 
 ---
@@ -419,42 +420,48 @@ Percentages are used to compare apps because the apps have different numbers of 
 
 The proposal is for ixigo Trains, so it starts from that app's largest pain-point theme: **refunds** (finding 4 in [findings.md](findings.md)), with 119 of 982 reviews (12.1%) and an average rating of 1.13.
 
-The 119 reviews were then read more closely, because "refunds" covers different problems:
+"Refunds" covers different problems, so `06_refund_deep_dive.py` sorted the 119 reviews by main reason:
 
-| What users report | Reviews | Idea |
+| Main reason | Reviews | Idea |
 |---|---|---|
-| A paid add-on or coupon didn't give what they expected | At least 60 | A. Refund preview, shown before paying |
-| The money hasn't arrived | About 29 | B. Refund tracker, shown after cancelling |
-| The refund came as a coupon | At least 20 (part of the 60) | C. Choice of money or coupon |
+| Add-on terms differed from what the user expected | 58 (48.7%) | A. Refund outcomes at checkout |
+| Refund late or not received | 37 (31.1%) | B. Refund tracker (Phase 2) |
+| Coupon limits | 13 (10.9%) | C. Coupon expiry reminder (small add-on) |
+| Refund denied or reduced by a rule | 10 (8.4%) | Covered by extra rows in A |
+| Other | 1 (0.8%) | |
 
-The other refund reviews are about deductions, cashback or refund rules.
+### How the idea changed
+
+The first idea was a "refund preview" showing what you would get back before paying. Looking at the live app on 12 December 2026 showed that **most of it already exists**: the add-on screen shows the split between money and coupon for a fully waitlisted ticket. Proposing it again would have added little.
+
+So the feature was narrowed to what is still missing: the train amounts first (the headline amount is for flight or bus), every outcome and not just the fully waitlisted one, and the key coupon limits on the main screen. It was renamed **Refund outcomes at checkout**. The lesson: check the live product before proposing a feature, because reviews don't show what the app already does.
 
 ### How RICE works, with our scores
 
-**Score = Reach × Impact × Confidence ÷ Effort.** For the refund preview: 61 × 2 × 80% ÷ 2 = **48.8**.
+**Score = Reach × Impact × Confidence ÷ Effort.** For the lead feature: 59 × 1 × 80% ÷ 2 = **23.6**.
 
 | Idea | Reach | Impact | Confidence | Effort | Score |
 |---|---|---|---|---|---|
-| **A. Refund preview** | 61 | 2 | 80% | 2 | **48.8** |
-| B. Refund tracker | 30 | 1 | 80% | 3 | 8.0 |
-| C. Money or coupon choice | 20 | 2 | 50% | 4 | 5.0 |
+| **A. Refund outcomes at checkout** | 59 | 1 | 80% | 2 | **23.6** |
+| B. Refund tracker | 38 | 1 | 80% | 3 | 10.1 |
+| C. Coupon expiry reminder | 13 | 0.5 | 50% | 0.5 | 6.5 |
+| D. Coupon assistant (dropped) | 13 | 1 | 50% | 3 | 2.2 |
 
-- **Reach** is the only part based on data: reviews describing the problem per 1,000 ixigo Trains reviews. Using reviews to stand in for users is itself an assumption.
+- **Reach** is the only part based on data: reviews mainly about the problem, per 1,000 ixigo Trains reviews. Using reviews to stand in for users is itself an assumption.
 - **Impact, Confidence and Effort** are assumptions, explained one by one in [rice.md](rice.md).
+- The original refund preview scored 48.8. The new score is lower because the app already does part of the job, so the Impact was cut from 2 to 1.
 
-### Why the refund preview won
-
-It has the most reviews behind it, needs the least work, and helps before any money is spent. It stays first if its impact is halved or its effort doubled, so the result doesn't depend on one guess. The refund tracker is kept as a Phase 2 idea, because the preview does nothing for users whose refund is late.
+A stays first if any one of the assumptions tested is wrong, but two wrong together could put the tracker first.
 
 ### What was produced
 
-- **[prototype.html](prototype.html):** a clickable before and after booking flow. It shows the refund for each case (confirmed, waitlisted, cancelled), a Phase 2 refund tracker, and the review numbers behind each design choice. The "before" screens are illustrative, based on reviews and not on screenshots, and all prices and rules are made-up examples.
-- **[PRD.md](PRD.md):** the problem, solution, metrics, A/B test, rollout, stakeholders and risks.
+- **[prototype.html](prototype.html):** a clickable before and after flow. "Before" describes the live add-on screen in a generic style. "After" shows the outcome table, the coupon reminder and the Phase 2 tracker, with the review numbers behind each choice. The refund screens, dates and charges are made-up examples.
+- **[PRD.md](PRD.md):** the problem, current state, solution, metrics, A/B test, rollout, stakeholders and risks.
 
 ### Two choices in the A/B test
 
-- **Everyone who sees the add-on screen is counted, not just buyers.** The preview may put some people off buying. Comparing only buyers would compare two different kinds of people, and the result could look good for the wrong reason.
-- **Fewer add-on sales is a guardrail, not an automatic failure.** If someone decides not to buy once the conditions are clear, the preview has done its job. The business should agree in advance how big a drop is acceptable.
+- **Everyone who sees the add-on screen is counted, not just buyers.** The table may put some people off buying. Comparing only buyers would compare two different kinds of people, and the result could look good for the wrong reason.
+- **Fewer add-on sales is a guardrail, not an automatic failure.** If someone decides not to buy once the conditions are clear, the table has done its job. The business should agree in advance how big a drop is acceptable.
 
 ---
 
@@ -555,4 +562,4 @@ It has the most reviews behind it, needs the least work, and helps before any mo
 - Collect reviews over several months, so that trends can be shown.
 - Check a sample of the reviews where both models agreed, to see how often both are wrong.
 - Interview users about refunds and add-ons, and fill in the PRD's insights section.
-- Test the refund preview with users, then plan the refund tracker.
+- Test the outcome table with users, then plan the refund tracker.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refund preview: interactive prototype</title>
+<title>Refund outcomes at checkout: interactive prototype</title>
 <style>
   :root {
     --ink: #241c22; --soft: #6a5f67; --line: #e4dde1; --page: #f1edef; --card: #fff;
@@ -60,16 +60,26 @@
   .option { display: flex; gap: 10px; width: 100%; align-items: flex-start; }
   .option.card { border-width: 2px; }
   .option[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
-  .radio { width: 20px; height: 20px; border: 2px solid #a8979f; border-radius: 50%; flex: none; margin-top: 1px; }
-  [aria-pressed=true] > .radio { border: 6px solid var(--accent); }
   .grow { flex: 1; }
   .link { color: var(--accent); text-decoration: underline; font-size: 14px; font-weight: 600; padding: 8px 0; }
 
-  /* Refund breakdown: money and coupon always get their own line */
-  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
-  .cases button { border: 1px solid var(--line); border-radius: 11px; padding: 7px 4px; text-align: center; font-size: 12px; line-height: 1.35; }
-  .cases b { display: block; font-size: 13px; }
-  .cases button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+  /* Outcome table: money and coupon always get their own column */
+  .radio { width: 20px; height: 20px; border: 2px solid #a8979f; border-radius: 50%; flex: none; margin-top: 1px; }
+  [aria-pressed=true] > .radio { border: 6px solid var(--accent); }
+  .switch { width: 46px; height: 27px; border-radius: 20px; background: #b9abb3; padding: 3px; flex: none; }
+  .switch::before { content: ""; display: block; width: 21px; height: 21px; border-radius: 50%; background: #fff; }
+  [aria-pressed=true] > .switch { background: var(--accent); }
+  [aria-pressed=true] > .switch::before { margin-left: 19px; }
+  .outcomes { margin: 8px -6px 0; }
+  .outcomes > * { display: grid; grid-template-columns: 1fr 62px 64px 56px; gap: 4px; align-items: center; width: 100%; padding: 8px 6px; font-size: 13px; line-height: 1.25; }
+  .outcomes > div { font-size: 12px; color: var(--soft); padding-bottom: 4px; }
+  .outcomes > div span:not(:first-child), .outcomes button span:not(:first-child) { text-align: right; }
+  .outcomes button { border-top: 1px solid var(--line); min-height: 44px; }
+  .outcomes button[aria-pressed=true] { background: var(--accent-soft); border-radius: 10px; border-color: transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+  .outcomes .m, .outcomes .c { font-weight: 700; font-size: 14px; }
+  .m { color: var(--money); } .c { color: var(--coupon); }
+  .limits { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+  .apart { border-top: 1px dashed #cdbfc8; margin-top: 10px; padding-top: 10px; }
   .back { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 12px; margin-top: 7px; }
   .back strong { margin-left: auto; font-size: 18px; }
   .money { background: var(--money-soft); color: var(--money); }
@@ -78,6 +88,9 @@
   .back span { line-height: 1.3; }
   .back small { display: block; }
 
+  .max { font-size: 26px; font-weight: 700; line-height: 1.2; }
+  .message { display: flex; gap: 12px; }
+  .message > svg { color: var(--coupon); }
   .result { text-align: center; padding: 14px 8px 18px; }
   .result .badge { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 10px; }
   .result .badge svg { width: 28px; height: 28px; }
@@ -125,15 +138,16 @@
     .compare .phones { justify-content: flex-start; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
     .compare .flow { flex: 0 0 92%; scroll-snap-align: center; }
     .seg button { padding: 10px 12px; }
+    #cases { display: grid; grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
 <body>
 <div class="wrap" id="page">
   <header>
-    <h1>Refund preview</h1>
-    <p class="lead">See what you would get back, and whether it is money or a coupon, before you pay for an add-on. Tap through the booking to try it.</p>
-    <p class="note"><b>Illustrative only.</b> The Before flow is based on what users describe in public reviews. It is not a copy of any real app. All trips, prices, dates and refund rules are made-up examples.</p>
+    <h1>Refund outcomes at checkout</h1>
+    <p class="lead">See what you would get back in every case, as money or as a coupon, before you pay for an add-on. Tap through the booking to try it.</p>
+    <p class="note"><b>Illustrative only.</b> The Before add-on screen describes what one live train app showed on 12 December 2026, redrawn in a generic style. That screen doesn't say whether the add-on fee is returned, so “fee lost” is an assumption based on reviews. The refund screens, trip, dates, railway charge and reference number are made-up examples. This is not a copy of any real app's design.</p>
   </header>
 
   <div class="controls">
@@ -145,28 +159,28 @@
     <div class="phones" id="phones"></div>
     <aside class="why">
       <h2>Why this design</h2>
-      <p class="small">Each choice answers something users report in ixigo Trains reviews. Reviews show what people report, not how often it happens.</p>
+      <p class="small">Each choice answers something users report in 119 ixigo Trains refund reviews, which average 1.13 stars. Reviews show what people report, not how often it happens.</p>
       <article>
-        <p><strong>119</strong>refund reviews out of 982 (12.1%)</p>
-        <p class="small">The largest pain-point theme, so the whole concept focuses on refunds.</p>
+        <p><strong>58</strong>mainly about add-on terms (48.7%)</p>
+        <p class="small">The terms differed from what they expected, such as 1X or 2X instead of 3X. So the table shows the train amounts for this ticket first, and flight or bus separately.</p>
       </article>
       <article>
-        <p><strong>1.13</strong>average rating in those reviews</p>
-        <p class="small">Refund reviews are among the lowest rated, so the answer sits right above the Pay button.</p>
+        <p><strong>10</strong>mainly about a refund denied or reduced by a rule</p>
+        <p class="small">So confirmed, partly confirmed and cancelled get their own rows, not just the fully waitlisted case.</p>
       </article>
       <article>
-        <p><strong>60+</strong>mention a paid add-on or coupon</p>
-        <p class="small">So the preview appears while choosing the add-on, with all three outcomes visible.</p>
+        <p><strong>29</strong>mention coupon limits</p>
+        <p class="small">24 of them also mention the add-on terms. So the key limits sit next to the coupon, and money and coupons are never added together.</p>
       </article>
       <article>
-        <p><strong>20+</strong>mention coupons or vouchers</p>
-        <p class="small">So money is green, coupons are amber, and the two are never added together.</p>
+        <p><strong>13</strong>mainly about coupon limits</p>
+        <p class="small">Enough for a simple expiry reminder, but not for a larger coupon assistant.</p>
       </article>
       <article>
-        <p><strong>About 29</strong>say the money hasn't arrived</p>
-        <p class="small">The preview can't fix this, so Phase 2 adds a tracker with an expected date. In 3 of them the app showed the refund as done but the bank hadn't received it, so the tracker gives a reference number to share with the bank.</p>
+        <p><strong>37</strong>mainly about late or missing refunds (31.1%)</p>
+        <p class="small">The table can't fix this, so Phase 2 adds a tracker with an expected date and a reference number.</p>
       </article>
-      <a class="link" href="https://github.com/urjanandy23/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/blob/main/docs/findings.md">See finding 4 in the findings</a>
+      <a class="link" href="https://github.com/urjanandy23/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/blob/main/docs/findings.md#refund-deep-dive">See the refund deep-dive</a>
     </aside>
   </main>
 
@@ -174,12 +188,19 @@
 </div>
 
 <script>
-// ---------- Example data (all made up) ----------
-const FARE = 800, ADDON = 200;
+// ---------- Data ----------
+// Fare, fee and the waitlisted amounts match the add-on screen that was checked. The cancellation charge is made up,
+// and "fee lost" is an assumption based on reviews: the screen doesn't say whether the fee is returned.
+const FARE = 765, FEE = 339, CHARGE = 120;
 const CASES = {
-  confirmed: { tab: "Confirmed", full: "Ticket confirmed", money: 0,   coupon: 0,   title: "Your ticket is confirmed", sub: "Coach S4, seat 32" },
-  waitlist:  { tab: "Waitlisted", full: "Stays waitlisted", money: 800, coupon: 800, title: "Your ticket was not confirmed", sub: "It stayed on the waitlist" },
-  cancel:    { tab: "You cancel", full: "You cancel", money: 680, coupon: 0,   title: "You cancelled your ticket", sub: "₹120 cancellation charge applied" },
+  confirmed: { name: "Confirmed", money: 0, coupon: 0, title: "Your ticket is confirmed", sub: "Coach S4, seat 32",
+               why: "You travel, so no refund is due." },
+  partial:   { name: "Partly confirmed or RAC", money: 0, coupon: 0, title: "Your ticket moved to RAC", sub: "You can board with a shared berth",
+               why: `₹0 if you travel. If you cancel before the railway cut-off, you get the fare less railway charges.` },
+  waitlist:  { name: "Fully waitlisted", money: FARE, coupon: FARE, title: "Your ticket was not confirmed", sub: "It stayed on the waitlist after charting",
+               why: "The fare goes back to your bank account." },
+  cancel:    { name: "You cancel", money: FARE - CHARGE, coupon: 0, title: "You cancelled your ticket", sub: `₹${CHARGE} example railway charge applied`,
+               why: `You get the fare less railway charges (₹${CHARGE} in this example).` },
 };
 const VIEWS = { before: "Before", after: "After", compare: "Compare" };
 
@@ -195,6 +216,7 @@ const ICONS = {
   check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  bell: '<path d="M6 16V11a6 6 0 0112 0v5l1.500 2h-15zM10 21h4"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 115 0c0 1.700-2.500 2-2.500 3.500M12 16.500h.01"/>',
 };
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -216,8 +238,8 @@ function breakdown() {
   const r = refund();
   const line = (kind, ic, name, detail, amount) =>
     `<div class="back ${amount ? kind : "none"}">${icon(ic)}<span><b>${name}</b><small>${detail}</small></span><strong>${amount ? rupees(amount) : "None"}</strong></div>`;
-  return line("money", "bank", "Money", r.money ? "To your bank account" : "You travel, so no refund is due", r.money)
-       + line("coupon", "coupon", "Coupon", r.coupon ? "Train bookings, valid 7 days" : "No coupon in this case", r.coupon);
+  return line("money", "bank", "Money", r.money ? "To your bank account" : "Nothing due if you travel", r.money)
+       + line("coupon", "coupon", "Train coupon", r.coupon ? "Finish the new trip by 21 Jan" : "No coupon in this case", r.coupon);
 }
 
 const trip = () => `
@@ -226,29 +248,30 @@ const trip = () => `
     <div class="row small" style="margin-top:6px"><span>Fri 15 Jan · Sleeper · 1 adult</span><span class="chip">Waitlist 24</span></div>
   </div>`;
 
-const option = (value, title, detail, price) => button("addon", value,
-  `<span class="radio"></span><span class="grow"><span class="row"><b>${title}</b><b>${price}</b></span><span class="small">${detail}</span></span>`,
-  "option card", pressed(state.addon === (value === "yes")));
-
-const payButton = () => button("go", 1, `Pay ${rupees(FARE + (state.addon ? ADDON : 0))}`, "cta");
+const payButton = () => button("go", 1, `Pay ${rupees(FARE + (state.addon ? FEE : 0))}`, "cta");
 
 const result = () => {
-  const c = CASES[state.ticket], look = { confirmed: ["money", "check"], waitlist: ["none", "clock"], cancel: ["none", "close"] }[state.ticket];
-  return `<div class="result"><div class="badge ${look[0]}">${icon(look[1])}</div><h3>${c.title}</h3><p class="small">${c.sub}</p></div>`;
+  const c = CASES[state.ticket], look = { confirmed: ["money", "check"], partial: ["none", "ticket"], waitlist: ["none", "clock"], cancel: ["none", "close"] }[state.ticket];
+  return `<div class="result"><div class="badge ${look[0]}">${icon(look[1] === "ticket" ? "coupon" : look[1])}</div><h3>${c.title}</h3><p class="small">${c.sub}</p></div>`;
 };
 
 // ---------- Screens: each returns a title, body, bottom button and caption ----------
 function beforeBooking() {
   return {
-    title: "Review booking",
+    title: "Add-ons",
     body: trip()
-      + option("yes", "Travel plan add-on", "Get up to 2x refund if your ticket isn't confirmed", rupees(ADDON))
-      + option("no", "No add-on", "Continue with the ticket only", "₹0")
-      + button("terms", 1, "Terms and conditions", "link")
-      + `<div class="card"><div class="row"><span>Ticket fare</span><span>${rupees(FARE)}</span></div>
-         <div class="row"><span>Add-on</span><span>${rupees(state.addon ? ADDON : 0)}</span></div></div>`,
+      + `<div class="card"><b>Confirmed ticket or 3X refund</b>
+         <p class="small">If your ticket remains fully waitlisted</p>
+         <p class="small" style="margin-top:8px">Max. refund</p><p class="max">${rupees(FARE * 3)}</p>
+         <p class="small">3X for flight · 3X for bus · 2X for train</p>
+         <div class="apart">
+           <div class="row"><span>To your source account</span><b>${rupees(FARE)}</b></div>
+           <div class="row"><span>As a coupon</span><b>up to ${rupees(FARE * 2)}</b></div></div>
+         <p class="small" style="margin-top:8px">Claim and redeem the coupon within 7 days of chart preparation.</p>
+         ${button("terms", 1, "Read more", "link")}</div>`
+      + choice("yes", "Yes, I want this", `${rupees(FEE)} per person`) + choice("no", "No, I don't want this", ""),
     foot: payButton(),
-    caption: "“Up to 2x refund” doesn't say how much is money and how much is a coupon. The details are behind the terms link.",
+    caption: "The split is shown, but the headline is the flight or bus maximum. For a train, the coupon is ₹765. Tap “Read more” for the other limits.",
   };
 }
 
@@ -257,51 +280,87 @@ function beforeOutcome() {
   return {
     title: "Refund details",
     body: result() + `<div class="card">`
-      + (r.money ? `<div class="row"><span>Bank account</span><b>${rupees(r.money)}</b></div>` : `<p>No refund is due.</p>`)
-      + (r.coupon ? `<div class="row"><span>Coupon</span><b>${rupees(r.coupon)}</b></div><p class="small">Valid for 7 days. Conditions apply.</p>` : "")
+      + (r.money ? `<div class="row"><span>Source account</span><b>${rupees(r.money)}</b></div>` : `<p>No refund is due if you travel.</p>`)
+      + (r.coupon ? `<div class="row"><span>Train coupon</span><b>${rupees(r.coupon)}</b></div>` : "")
       + `</div>`,
-    foot: button("go", 0, "Back to booking", "cta"),
-    caption: r.coupon ? "The user learns only now that half of the “2x refund” is a coupon that expires."
-                      : "The user sees the outcome for this case only after it has happened.",
+    foot: button("go", 0, "Back to add-ons", "cta"),
+    caption: (state.ticket === "waitlist" ? "Booking by train gives 2X, not the 3X in the headline." : "This outcome was not on the main add-on screen before paying.")
+      + " (This screen is an example. Only the add-on screen and its terms were checked.)",
   };
 }
 
-function afterBooking() {
-  // Each tab shows its own short result, so all three outcomes are visible at once
-  const tabs = Object.keys(CASES).map(k => {
-    const r = refund(k);
-    const short = r.money ? rupees(r.money) + (r.coupon ? " + coupon" : "") : "No refund";
-    return button("ticket", k, `<b>${CASES[k].tab}</b>${short}`, "", pressed(state.ticket === k));
+// The Yes / No choice in the Before flow
+const choice = (value, title, detail) => button("addon", value,
+  `<span class="radio"></span><span><b>${title}</b>${detail ? `<br><span class="small">${detail}</span>` : ""}</span>`,
+  "option card", pressed(state.addon === (value === "yes")));
+
+// The add-on as one on/off row in the After flow
+const addonSwitch = name => button("addon", state.addon ? "no" : "yes",
+  `<span class="grow"><b>${name}</b><br><span class="small">${state.addon ? "Added" : "Not added"} · ${rupees(FEE)} per person, not returned</span></span><span class="switch"></span>`,
+  "option card", pressed(state.addon) + ' style="align-items:center"');
+
+// The main idea: every outcome for this ticket, visible at once. Tap a row for its details.
+function outcomeTable() {
+  const fee = state.addon ? rupees(FEE) : "None";
+  const rows = Object.entries(CASES).map(([k, c]) => {
+    const r = refund(k), money = rupees(r.money), coupon = r.coupon ? rupees(r.coupon) : "None";
+    return button("ticket", k, `<span><b>${c.name}</b></span><span class="${r.money ? "m" : ""}">${money}</span><span class="${r.coupon ? "c" : ""}">${coupon}</span><span>${fee}</span>`,
+      "", pressed(state.ticket === k) + ` aria-label="${c.name}: money back ${money}, coupon ${coupon}, add-on fee lost ${fee}"`);
   }).join("");
+  return `<div class="outcomes"><div aria-hidden="true"><span>If your ticket is…</span><span>Money back</span><span>Train coupon</span><span>Fee lost</span></div>${rows}</div>`;
+}
+
+function outcomeDetail() {
+  const c = CASES[state.ticket], r = refund();
+  let text = `<b>${c.name}</b><p class="small">${c.why}</p>`;
+  if (r.coupon) text += `<p class="small c" style="margin-top:6px"><b>Coupon limits</b></p>
+    <ul class="limits"><li>Claim it, book and finish the new trip within 7 days of chart preparation</li><li>Single use: any leftover is lost</li><li>Travel mode can't be changed once claimed</li></ul>
+    <div class="apart"><b>Flight or bus instead of a train</b><p class="small">Coupon of up to <b class="c">${rupees(FARE * 2)}</b>. It must start and end within 300 km (flight) or 100 km (bus) of the original stations.</p></div>`;
+  else if (state.addon) text += `<p class="small" style="margin-top:6px">No coupon: the add-on pays out only if the whole ticket is still waitlisted after charting.</p>`;
+  return `<div class="card" aria-live="polite">${text}</div>`;
+}
+
+function afterBooking() {
   return {
-    title: "Review booking",
-    body: trip()
-      + option("yes", "Travel plan add-on", "Adds a coupon if not confirmed", rupees(ADDON))
-      + option("no", "No add-on", "Continue with the ticket only", "₹0")
-      + `<div class="card"><b>What you get back</b> <span class="small">${state.addon ? "with" : "without"} the add-on</span>
-         <div class="cases">${tabs}</div><div aria-live="polite">${breakdown()}</div>
-         ${state.addon ? `<p class="small" style="margin-top:8px">${rupees(ADDON)} fee not returned. Coupons can't become money.</p>` : ""}</div>`,
+    title: "Add-ons",
+    body: trip() + addonSwitch("Travel plan add-on")
+      + `<div class="card"><b>What you get back for this ticket</b>${outcomeTable()}</div>` + outcomeDetail(),
     foot: payButton(),
-    caption: "Tap a case to see its refund. Switch the add-on off to see what it really changes.",
+    caption: "Tap a row for its details, and scroll inside the phone to read them. Switch the add-on off to see what it changes. “Fee lost” is an assumption to confirm.",
   };
 }
 
 function afterOutcome() {
-  const due = refund().money > 0;
+  const next = flowSteps("after")[2];
   return {
     title: "Refund details",
     body: result() + `<div class="card"><b>As shown when you booked</b>${breakdown()}</div>`
-      + button("go", 0, "See the preview you accepted", "link"),
-    foot: due ? button("go", 2, "Track your refund", "cta") : button("go", 0, "Back to booking", "cta"),
-    caption: due ? "The refund matches what the user saw before paying, and they can look back at it."
-                 : "No refund is due, so there is nothing to track. Choose another case to see the tracker.",
+      + (state.ticket === "partial" ? `<div class="card option">${icon("help")}<span class="small">${CASES.partial.why}</span></div>` : "")
+      + button("go", 0, "See the table you accepted", "link"),
+    foot: next ? button("go", 2, next === afterReminder ? "See the coupon reminder" : "Track your refund", "cta") : button("go", 0, "Back to add-ons", "cta"),
+    caption: next ? "The refund matches the row the user saw before paying, and they can look back at it."
+                  : "Nothing is due if the user travels, so there is nothing to track. Choose another case to see the tracker.",
+  };
+}
+
+function afterReminder() {
+  const message = (when, title, text) => `<div class="card message">${icon("bell")}<span><span class="small">${when}</span><br><b>${title}</b><br><span class="small">${text}</span></span></div>`;
+  return {
+    title: "Coupon reminder", tag: "After: small add-on",
+    body: `<div class="card"><div class="back coupon" style="margin:0 0 10px">${icon("coupon")}<span><b>Train coupon</b><small>Single use</small></span><strong>${rupees(refund().coupon)}</strong></div>
+        <div class="row"><span class="small">Finish the new trip by</span><b>Thu 21 Jan</b></div></div>
+      <p class="small" style="margin:14px 4px 8px"><b>Messages you would get</b></p>`
+      + message("Thu 14 Jan, after chart preparation", "Your coupon is ready", "Claim it, book and finish your new train trip by 21 Jan.")
+      + message("Tue 19 Jan, 2 days left", "Your coupon ends on 21 Jan", "The new trip must be finished by then. Any leftover balance is lost."),
+    foot: button("go", 3, "Track your money refund", "cta"),
+    caption: "A simple reminder. It helps people use the coupon in time, but doesn't change the 7-day limit.",
   };
 }
 
 function afterTracker() {
   const r = refund(), now = state.progress, done = now === 3;
   const steps = [
-    ["Cancelled", "14 Jan, 8:10 pm"],
+    [state.ticket === "cancel" ? "Cancelled" : "Cancelled after charting", "14 Jan, 8:10 pm"],
     ["Refund initiated", "14 Jan, 8:15 pm"],
     ["Bank processing", "Started 15 Jan, usually 2 to 3 days"],
     ["Credited", done ? "18 Jan, 11:30 am" : "Expected by Mon 18 Jan"],
@@ -310,36 +369,38 @@ function afterTracker() {
     return `<li class="${cls}" ${i === now ? 'aria-current="step"' : ""}><span class="dot">${cls === "done" ? icon("check") : ""}</span><span><b>${name}</b><span class="small">${detail}</span></span></li>`;
   }).join("");
   return {
-    title: "Refund tracker",
+    title: "Refund tracker", tag: "After: Phase 2",
     body: `<div class="card"><div class="back money" style="margin:0 0 10px">${icon("bank")}<span><b>Money</b><small>To your bank account</small></span><strong>${rupees(r.money)}</strong></div>
         <div class="row"><span class="small">${done ? "Credited on" : "Expected by"}</span><b>Mon 18 Jan</b></div>
         <div class="row"><span class="small">Reference number</span><b>EX-4821-0937</b></div></div>
       <div class="card"><ol class="steps">${steps}</ol></div>`
-      + (r.coupon ? `<div class="card"><div class="back coupon" style="margin:0">${icon("coupon")}<span><b>Coupon</b><small>In your account, valid until 21 Jan</small></span><strong>${rupees(r.coupon)}</strong></div></div>` : "")
       + `<div class="card option">${icon("help")}<span><b>${done ? "Not in your bank account?" : "Not there by 18 Jan?"}</b><br><span class="small">Give your bank the reference number, or contact support from here.</span></span></div>`,
     foot: button("progress", done ? 0 : now + 1, done ? "Replay the tracker" : "Demo: show the next update", "cta"),
-    caption: "Phase 2 idea: helps users whose normal refund is late, which the preview alone can't do.",
+    caption: "Phase 2 idea: helps users whose normal refund is late, which the outcome table can't do.",
   };
 }
 
-const FLOWS = { before: [beforeBooking, beforeOutcome], after: [afterBooking, afterOutcome, afterTracker] };
-
-// A confirmed ticket has no refund, so its After flow ends before the tracker
-const lastStep = flow => flow === "after" && state.ticket !== "confirmed" ? 2 : 1;
+// The screens in each flow. Only outcomes with a refund lead to the reminder or the tracker.
+function flowSteps(flow) {
+  if (flow === "before") return [beforeBooking, beforeOutcome];
+  const r = refund();
+  return [afterBooking, afterOutcome, ...(r.coupon ? [afterReminder] : []), ...(r.money ? [afterTracker] : [])];
+}
+const lastStep = flow => flowSteps(flow).length - 1;
 
 // ---------- Drawing ----------
 function drawFlow(flow) {
-  const at = state.step[flow], s = FLOWS[flow][at]();
+  const at = state.step[flow], s = flowSteps(flow)[at]();
   return `<section class="flow" data-flow="${flow}" aria-label="${VIEWS[flow]} flow">
-    <h2>${flow === "before" ? "Before" : at === 2 ? "After: Phase 2 idea" : "After: with refund preview"}</h2>
+    <h2>${flow === "before" ? "Before: what the app shows today" : s.tag || "After: all outcomes shown"}</h2>
     <div class="phone"><div class="screen">
       <div class="status" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 42 14"><path d="M2 12v-2M6 12V8M10 12V5M14 12V2"/><rect x="21" y="3" width="17" height="9" rx="2.500"/><path d="M24 7.500h9M41 6.500v2"/></svg></div>
       <div class="appbar">${button("go", at - 1, icon("back"), "icon-btn", `aria-label="Go back" ${at ? "" : "disabled"}`)}<span><b>${s.title}</b><small>Train App</small></span></div>
       <div class="body">${s.body}</div>
       <div class="foot">${s.foot}</div>
       ${flow === "before" && at === 0 && state.terms ? `<div class="sheet" role="dialog" aria-label="Terms and conditions"><div><b>Terms and conditions</b>
-        <ul><li>If the ticket stays waitlisted, the fare goes to your bank account.</li><li>The extra refund is a coupon for the same amount as the fare.</li><li>The coupon is valid for 7 days, for train bookings only.</li><li>The add-on fee is not returned.</li></ul>
-        ${button("terms", "", "Close", "cta")}</div></div>` : ""}
+        <ul class="small"><li>Applies only if the whole ticket is waitlisted after charting.</li><li>The extra benefit is a coupon, not cash.</li><li>Train: up to 2X, as 1X to the source account and a 1X train coupon. Bus or flight: 3X or 4X, by plan.</li><li>Once claimed, the travel mode can't be changed.</li><li>The new journey must also be completed within the 7 days.</li><li>Single use. Any unused balance lapses.</li><li>Maximum coupon: ₹6,000 for 3X, ₹6,500 for 4X.</li><li>New trip near the original stations: 300 km for flights, 100 km for buses.</li></ul>
+        ${button("terms", "", "Got it", "cta")}</div></div>` : ""}
     </div></div>
     <div class="nav">${button("go", at - 1, "Back", "", at ? "" : "disabled")}<span class="small">Step ${at + 1} of ${lastStep(flow) + 1}</span>${button("go", at + 1, "Next", "", at < lastStep(flow) ? "" : "disabled")}</div>
     <p class="caption">${s.caption}</p>
@@ -354,7 +415,7 @@ function draw() {
 
   document.getElementById("page").classList.toggle("compare", state.view === "compare");
   document.getElementById("views").innerHTML = Object.entries(VIEWS).map(([k, v]) => button("view", k, v, "", pressed(state.view === k))).join("");
-  document.getElementById("cases").innerHTML = Object.entries(CASES).map(([k, c]) => button("ticket", k, c.full, "", pressed(state.ticket === k))).join("");
+  document.getElementById("cases").innerHTML = Object.entries(CASES).map(([k, c]) => button("ticket", k, c.name, "", pressed(state.ticket === k))).join("");
   const flows = state.view === "compare" ? ["before", "after"] : [state.view];
   phones.innerHTML = flows.map(drawFlow).join("");
 
@@ -368,7 +429,7 @@ function draw() {
 // ---------- Clicks ----------
 const ACTIONS = {
   view: v => state.view = v,
-  ticket: v => { state.ticket = v; state.step.after = Math.min(state.step.after, lastStep("after")); },
+  ticket: v => state.ticket = v,
   addon: v => state.addon = v === "yes",
   terms: v => state.terms = !!v,
   progress: v => state.progress = +v,
@@ -381,9 +442,11 @@ document.addEventListener("click", e => {
   const area = b.closest("[data-flow], .seg"), { act, value } = b.dataset;
   const where = area.dataset.flow ? `[data-flow="${area.dataset.flow}"]` : "#" + area.id;
   ACTIONS[act](value, area.dataset.flow);
+  state.step.after = Math.min(state.step.after, lastStep("after"));  // some outcomes have fewer screens
   draw();
   // Keep keyboard focus in the same place after redrawing
   const same = document.querySelector(`${where} [data-act="${act}"][data-value="${value}"]:not(:disabled)`)
+            || document.querySelector(`${where} [data-act="${act}"]:not(:disabled)`)
             || document.querySelector(`${where} .foot button`);
   if (same) same.focus({ preventScroll: true });
 });

@@ -47,12 +47,16 @@ flowchart LR
 1. **Wrong train information** is the most common problem: 437 reviews across all apps, and 63% of Where is my Train's 1-star reviews.
 2. **IRCTC struggles at peak load:** 324 of its 998 reviews (32.5%) are about tatkal booking or high load.
 3. **Many IRCTC users can't open the app:** 207 reviews (20.7%) report crashes or launch errors.
-4. **Refunds are ixigo's largest pain point:** 119 reviews (12.1%), with an average rating of 1.13. At least 60 mention a paid add-on or coupon.
+4. **Refunds are ixigo's largest pain point:** 119 reviews (12.1%), with an average rating of 1.13. Nearly half (58) are mainly about add-on terms that differed from what the user expected, and 37 about late or missing refunds.
 5. **Login problems stop RailYatri users:** 66 reviews (10.7%), often at the last step of booking.
 
-## Proposal: refund preview
+## Proposal: refund outcomes at checkout
 
-For finding 4, I scored three ideas with [RICE](docs/rice.md) and chose a **refund preview**. Before paying for an add-on, users see what they would get back in each case, and whether it is money or a coupon. The [PRD](docs/PRD.md) covers metrics, an A/B test and a staged rollout. **[Try the live prototype](https://urjanandy23.github.io/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/prototype.html)** to click through the booking before and after ([source](docs/prototype.html)).
+I split ixigo's 119 refund reviews by reason in a [refund deep-dive](docs/findings.md#refund-deep-dive), then checked what the live app showed on 12 December 2026. The app already shows how a refund splits between money and a coupon, but only for a fully waitlisted ticket, and its headline amount is for flight or bus.
+
+The proposal fills those gaps with **one table before payment**: money back, coupon and add-on fee lost if the ticket is confirmed, partly confirmed or RAC, fully waitlisted, or cancelled. A coupon expiry reminder is a small add-on, and a refund tracker is Phase 2.
+
+**[Try the live prototype](https://urjanandy23.github.io/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/prototype.html)** to compare before and after ([source](docs/prototype.html)). The [PRD](docs/PRD.md) covers the current state, metrics, an A/B test and a staged rollout, and [RICE](docs/rice.md) shows how the ideas were scored.
 
 This is an independent concept based on public reviews. It is not affiliated with any of the apps.
 
@@ -91,6 +95,7 @@ Run the scripts in order with `.\.venv\Scripts\python`:
 | 3 | `03_make_eval_sheet.py` | Picks 100 reviews to check |
 | 4 | `04_score_eval.py` | A second model labels them and builds `data/label_tool.html`. Open it, settle the disagreements, move the downloaded file into `data/`, then run the script again for the score |
 | 5 | `05_analyse.py` | Groups pain points into themes and writes the Power BI CSVs |
+| 6 | `06_refund_deep_dive.py` | Splits the refund reviews into sub-reasons |
 
 **The full review data is not in this repository.** It stays local, in the git-ignored `data/` folder. The docs include a few short, anonymous excerpts from public Play Store reviews as evidence. Running the scripts recreates the data, but with today's newest reviews, so your numbers will differ from the ones above. To start again with fresh reviews, delete the whole `data/` folder first.
 
@@ -109,7 +114,7 @@ Python (pandas, matplotlib, google-play-scraper), Gemini API for tagging, Groq A
 
 - Add a `feature_request` category and re-tag.
 - Collect reviews over several months to show trends.
-- Interview users about refunds, then test the refund preview.
+- Interview users about refunds, then test the outcome table.
 
 ## License
 
