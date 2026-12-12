@@ -448,7 +448,7 @@ It has the most reviews behind it, needs the least work, and helps before any mo
 
 ### What was produced
 
-- **[prototype.html](prototype.html):** before and after phone screens. The "before" screens are illustrative, based on reviews and not on screenshots, and all prices and rules are made-up examples.
+- **[prototype.html](prototype.html):** a clickable before and after booking flow. It shows the refund for each case (confirmed, waitlisted, cancelled), a Phase 2 refund tracker, and the review numbers behind each design choice. The "before" screens are illustrative, based on reviews and not on screenshots, and all prices and rules are made-up examples.
 - **[PRD.md](PRD.md):** the problem, solution, metrics, A/B test, rollout, stakeholders and risks.
 
 ### Two choices in the A/B test
