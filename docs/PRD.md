@@ -13,7 +13,7 @@ The largest group, **58 of the 119 (48.7%)**, is mainly about a paid add-on whos
 
 ## Current state
 
-What the live app showed for one waitlisted ticket, checked on **12 December 2026**. Other tickets may show something different.
+What the live app showed for a waitlisted ticket. **Checked on one booking on 12 Dec 2026; screens may differ.** Only the add-on screen and its terms pop-up were checked, not the refund screens.
 
 **On the main add-on screen:**
 - The headline offers a confirmed ticket or a 3X refund "if your ticket remains fully waitlisted".
@@ -75,9 +75,22 @@ The money and coupon in the fully waitlisted row come from the live app. The oth
 
 **Small add-on: coupon expiry reminder.** One message when the coupon is ready after chart preparation, and one 2 days before it expires *(A)*. Coupon limits are the main reason in 13 reviews, which supports a reminder but not a larger assistant.
 
-## Phase 2: refund tracker
+## Phase 2: a better refund tracker
 
-The outcome table doesn't help users whose normal refund is late. **37 of the 119 reviews (31.1%)** are mainly about this, and most late-refund reviews (35 of the 43 that mention it) say nothing about add-ons or coupons. In 3 reviews, the app showed the refund as done but the user says the bank had not received it. The tracker shows each step, the expected date, a reference number and what to do next.
+The outcome table doesn't help users whose normal refund is late. **37 of the 119 reviews (31.1%)** are mainly about this, and most late-refund reviews (35 of the 43 that mention it) say nothing about add-ons or coupons.
+
+**Basic refund status appears to exist already**, so this is an improvement and not a new feature. We have not seen the screen itself: *still to be confirmed in the app*.
+
+- **ixigo's public pages:** the [support page](https://www.ixigo.com/support) explains how to check a refund's status from a booking in My Trips. For transfers from an ixigo money max balance, the [ixigo money page](https://www.ixigo.com/money) says the status and expected date are sent by email, SMS and WhatsApp. (Both read on 12 Dec 2026.)
+- **Reviews:** 3 ixigo reviews describe the app showing a refund as done while the user says the bank had not received it. One mentions a date and another a UTR (bank reference) number.
+
+| Improvement | What we know so far | To confirm in the app |
+|---|---|---|
+| **What to do if it's late** | The clearest gap. 2 of those 3 reviews describe ixigo and the bank each sending the user to the other | Is there a next step on the status screen once a refund is late? |
+| **Expected date** | Mentioned on ixigo's page for one type of refund. No ixigo review we found mentions seeing one | Is it shown for every refund, inside the app? |
+| **Reference number** | At least one user saw a UTR number, but said it matched the one for the original payment | Is it always shown, and is it the refund's own number? |
+
+The evidence is a handful of reviews, so check the live refund screen first. If it already shows all three, Phase 2 should be dropped or narrowed.
 
 ## Out of scope
 
