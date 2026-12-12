@@ -24,7 +24,7 @@ Accuracy was measured with **model-assisted labelling with human adjudication**:
 | RailYatri | 617 | 2.63 | Incorrect train and status information | 14.6% |
 | ixigo Trains | 982 | 3.40 | Refund issues and restricted coupons | 12.1% |
 
-**Read more:** [Findings](docs/findings.md) · [PRD](docs/PRD.md) · [Prototype](docs/prototype.html) · [Accuracy results](docs/eval_results.md) · [Full explanation](docs/EXPLAINED.md)
+**Read more:** [Findings](docs/findings.md) · [PRD](docs/PRD.md) · [Live prototype](https://urjanandy23.github.io/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/prototype.html) · [Accuracy results](docs/eval_results.md) · [Full explanation](docs/EXPLAINED.md)
 
 ## The problem
 
@@ -52,7 +52,7 @@ flowchart LR
 
 ## Proposal: refund preview
 
-For finding 4, I scored three ideas with [RICE](docs/rice.md) and chose a **refund preview**. Before paying for an add-on, users see what they would get back in each case, and whether it is money or a coupon. The [PRD](docs/PRD.md) covers metrics, an A/B test and a staged rollout. The [prototype](docs/prototype.html) shows before and after screens (download it and open it in a browser).
+For finding 4, I scored three ideas with [RICE](docs/rice.md) and chose a **refund preview**. Before paying for an add-on, users see what they would get back in each case, and whether it is money or a coupon. The [PRD](docs/PRD.md) covers metrics, an A/B test and a staged rollout. **[Try the live prototype](https://urjanandy23.github.io/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/prototype.html)** to click through the booking before and after ([source](docs/prototype.html)).
 
 This is an independent concept based on public reviews. It is not affiliated with any of the apps.
 
@@ -96,7 +96,7 @@ Run the scripts in order with `.\.venv\Scripts\python`:
 
 ## Tech stack
 
-Python (pandas, matplotlib, google-play-scraper), Gemini API for tagging, Groq API for the second model, Power BI, and HTML/CSS for the prototype.
+Python (pandas, matplotlib, google-play-scraper), Gemini API for tagging, Groq API for the second model, Power BI, and HTML, CSS and JavaScript for the prototype.
 
 ## Limitations
 
