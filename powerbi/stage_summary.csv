@@ -1,0 +1,40 @@
+app,journey_stage,reviews,pct_of_app_reviews,avg_rating,pct_negative
+IRCTC Rail Connect,ads_and_upselling,3,0.3,2.0,66.7
+IRCTC Rail Connect,app_performance_and_bugs,391,39.2,1.69,95.7
+IRCTC Rail Connect,booking_and_payment,384,38.5,1.6,95.1
+IRCTC Rail Connect,cancellation_and_refund,18,1.8,1.61,100.0
+IRCTC Rail Connect,customer_support,12,1.2,1.5,83.3
+IRCTC Rail Connect,live_train_status,2,0.2,1.0,50.0
+IRCTC Rail Connect,other,10,1.0,1.0,90.0
+IRCTC Rail Connect,praise_only,159,15.9,4.84,0.0
+IRCTC Rail Connect,search_and_discovery,15,1.5,2.27,80.0
+IRCTC Rail Connect,waitlist_and_confirmation,4,0.4,3.0,100.0
+RailYatri,ads_and_upselling,10,1.6,1.9,80.0
+RailYatri,app_performance_and_bugs,108,17.5,1.69,88.0
+RailYatri,booking_and_payment,90,14.6,1.81,90.0
+RailYatri,cancellation_and_refund,64,10.4,1.06,100.0
+RailYatri,customer_support,30,4.9,1.43,93.3
+RailYatri,live_train_status,58,9.4,1.55,96.6
+RailYatri,other,28,4.5,2.29,64.3
+RailYatri,praise_only,181,29.3,4.85,0.0
+RailYatri,search_and_discovery,19,3.1,2.63,57.9
+RailYatri,waitlist_and_confirmation,29,4.7,2.28,72.4
+Where is my Train,app_performance_and_bugs,53,5.3,2.45,66.0
+Where is my Train,booking_and_payment,7,0.7,3.43,57.1
+Where is my Train,cancellation_and_refund,1,0.1,4.0,0.0
+Where is my Train,customer_support,2,0.2,1.0,100.0
+Where is my Train,live_train_status,224,22.5,2.42,72.8
+Where is my Train,other,31,3.1,1.74,83.9
+Where is my Train,praise_only,630,63.2,4.9,0.0
+Where is my Train,search_and_discovery,46,4.6,3.7,34.8
+Where is my Train,waitlist_and_confirmation,3,0.3,3.0,100.0
+ixigo Trains,ads_and_upselling,36,3.7,1.67,88.9
+ixigo Trains,app_performance_and_bugs,67,6.8,2.22,82.1
+ixigo Trains,booking_and_payment,146,14.9,1.9,86.3
+ixigo Trains,cancellation_and_refund,99,10.1,1.23,96.0
+ixigo Trains,customer_support,31,3.2,1.52,90.3
+ixigo Trains,live_train_status,50,5.1,2.48,76.0
+ixigo Trains,other,32,3.3,3.53,37.5
+ixigo Trains,praise_only,460,46.8,4.94,0.0
+ixigo Trains,search_and_discovery,31,3.2,3.26,58.1
+ixigo Trains,waitlist_and_confirmation,30,3.1,2.47,63.3

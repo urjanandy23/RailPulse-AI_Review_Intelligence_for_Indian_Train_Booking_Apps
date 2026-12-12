@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund preview: before and after</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 20px; background: #e9ecef; color: #1c2733; font: 15px/1.45 "Segoe UI", Roboto, sans-serif; }
+  main, header, footer { max-width: 1480px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 0 0 4px; }
+  p { margin: 0 0 10px; max-width: 70ch; }
+  .note { color: #52606d; }
+  .flows { display: flex; flex-wrap: wrap; gap: 40px; margin: 28px 0; }
+  .screens { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 14px; }
+  figure { margin: 0; width: 320px; max-width: 100%; }
+  figcaption { margin-top: 10px; color: #3d4b58; }
+
+  .phone { min-height: 640px; display: flex; flex-direction: column; background: #fff; border: 8px solid #1c2733; border-radius: 28px; overflow: hidden; }
+  .bar { background: #17405f; color: #fff; padding: 12px 16px; font-weight: 600; }
+  .bar small { display: block; font-weight: 400; opacity: .85; }
+  .body { padding: 14px; flex: 1; }
+  .box { border: 1px solid #ccd4db; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .selected { border: 2px solid #17405f; }
+  .row { display: flex; justify-content: space-between; gap: 10px; }
+  .small { font-size: 13px; color: #52606d; }
+  .link { font-size: 13px; color: #17405f; text-decoration: underline; }
+  .pay { background: #17405f; color: #fff; text-align: center; font-weight: 600; padding: 13px; margin: 0 14px 14px; border-radius: 10px; }
+
+  .outcome { border-top: 1px solid #dfe4e8; padding: 9px 0; }
+  .outcome b { display: block; }
+  .money { color: #12643a; font-weight: 600; }
+  .coupon { color: #8a4b00; font-weight: 600; }
+  .rules { background: #fff5e3; border-radius: 8px; padding: 10px; font-size: 13px; }
+  footer { border-top: 1px solid #c3cbd2; padding-top: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Refund preview</h1>
+  <p>Shows what you would get back, and whether it is money or a coupon, before you pay for an add-on.</p>
+  <p class="note"><b>Illustrative only.</b> The "before" screens are based on what users describe in public reviews. They are not screenshots of any real app. All names, prices and refund rules are made-up examples.</p>
+</header>
+
+<main class="flows">
+  <section>
+    <h2>Before</h2>
+    <p class="note">The headline is clear, but the conditions are behind a link.</p>
+    <div class="screens">
+      <figure>
+        <div class="phone">
+          <div class="bar">Train App<small>Review your booking</small></div>
+          <div class="body">
+            <div class="box">
+              <b>Delhi to Patna</b>
+              <div class="small">Sleeper, 1 passenger, waitlist 24</div>
+              <div class="row"><span>Ticket fare</span><span>₹800</span></div>
+            </div>
+            <div class="box selected">
+              <div class="row"><b>Travel plan add-on</b><b>₹200</b></div>
+              <div>Get up to 2x refund if your ticket isn't confirmed</div>
+              <span class="link">Terms and conditions</span>
+            </div>
+            <div class="box">Continue without the add-on</div>
+            <div class="row"><b>Total</b><b>₹1,000</b></div>
+          </div>
+          <div class="pay">Pay ₹1,000</div>
+        </div>
+        <figcaption><b>1. Choosing the add-on.</b> "Up to 2x refund" doesn't say how much is money and how much is a coupon.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
+          <div class="bar">Train App<small>Refund details</small></div>
+          <div class="body">
+            <div class="box">
+              <b>Your ticket was not confirmed</b>
+              <div class="small">Delhi to Patna</div>
+            </div>
+            <div class="box">
+              <div class="row"><span>To your bank account</span><b>₹800</b></div>
+              <div class="row"><span>Coupon</span><b>₹800</b></div>
+              <div class="small">Valid for 7 days. Conditions apply.</div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>2. After the ticket isn't confirmed.</b> The user learns only now that half the refund is a coupon that expires.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>After: with the refund preview</h2>
+    <p class="note">Same add-on and same rules, shown before payment.</p>
+    <div class="screens">
+      <figure>
+        <div class="phone">
+          <div class="bar">Train App<small>Review your booking</small></div>
+          <div class="body">
+            <div class="box">
+              <b>Delhi to Patna</b>
+              <div class="small">Sleeper, 1 passenger, waitlist 24</div>
+            </div>
+            <div class="box selected">
+              <div class="row"><b>Travel plan add-on</b><b>₹200</b></div>
+              <div class="small">You pay ₹1,000: fare ₹800 + add-on ₹200</div>
+              <div style="margin:10px 0 6px"><b>What you get back</b></div>
+              <div class="outcome"><b>Ticket is confirmed</b>You travel. The ₹200 add-on is not returned.</div>
+              <div class="outcome"><b>Ticket stays waitlisted</b>
+                <span class="money">₹800 money</span> to your bank<br>
+                <span class="coupon">₹800 coupon</span> for a later booking</div>
+              <div class="outcome"><b>You cancel it yourself</b>
+                <span class="money">₹680 money</span> to your bank<br>No coupon</div>
+              <div class="rules"><b>About the coupon:</b> valid for 7 days, train bookings only. It can't be turned into money.</div>
+            </div>
+            <div class="box">Continue without the add-on</div>
+          </div>
+          <div class="pay">Pay ₹1,000</div>
+        </div>
+        <figcaption><b>1. Choosing the add-on.</b> Each outcome shows the amount and the form. Money and coupons are never added into one total.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
+          <div class="bar">Train App<small>Refund details</small></div>
+          <div class="body">
+            <div class="box">
+              <b>Your ticket was not confirmed</b>
+              <div class="small">Delhi to Patna</div>
+            </div>
+            <div class="box">
+              <b>As shown when you booked</b>
+              <div class="outcome"><span class="money">₹800 money</span> to your bank account</div>
+              <div class="outcome"><span class="coupon">₹800 coupon</span>, valid for 7 days, train bookings only</div>
+              <span class="link">See the preview you accepted</span>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>2. After the ticket isn't confirmed.</b> The refund matches what the user saw before paying, and they can check it.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="note">Urjarshi Nandy · RailPulse · Concept prototype</footer>
+</body>
+</html>

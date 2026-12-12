@@ -1,0 +1,54 @@
+app,theme,reviews,pct_of_app_reviews,avg_rating,pct_negative
+IRCTC Rail Connect,Tatkal booking and high load failures,324,32.5,1.45,97.8
+IRCTC Rail Connect,App crashes and launch errors,207,20.7,1.81,97.6
+IRCTC Rail Connect,General dissatisfaction,66,6.6,1.45,89.4
+IRCTC Rail Connect,Payment failures and money deduction,58,5.8,1.33,100.0
+IRCTC Rail Connect,App performance and slow loading,55,5.5,2.02,87.3
+IRCTC Rail Connect,Account login and verification problems,33,3.3,1.79,87.9
+IRCTC Rail Connect,Refund issues and restricted coupons,22,2.2,1.55,90.9
+IRCTC Rail Connect,Incorrect train and status information,21,2.1,2.76,90.5
+IRCTC Rail Connect,Hidden charges and extra fees,17,1.7,1.88,82.4
+IRCTC Rail Connect,Seat and berth preference issues,16,1.6,1.75,100.0
+IRCTC Rail Connect,Poor customer support and service,8,0.8,1.25,100.0
+IRCTC Rail Connect,Train journey and onboard complaints,5,0.5,1.0,100.0
+IRCTC Rail Connect,Ads and intrusive marketing features,1,0.1,4.0,0.0
+RailYatri,Incorrect train and status information,90,14.6,1.62,93.3
+RailYatri,Refund issues and restricted coupons,67,10.9,1.09,100.0
+RailYatri,Account login and verification problems,66,10.7,1.68,97.0
+RailYatri,Payment failures and money deduction,27,4.4,1.3,100.0
+RailYatri,General dissatisfaction,23,3.7,1.61,73.9
+RailYatri,Train journey and onboard complaints,23,3.7,1.04,95.7
+RailYatri,Hidden charges and extra fees,21,3.4,1.67,90.5
+RailYatri,Tatkal booking and high load failures,20,3.2,1.8,85.0
+RailYatri,Poor customer support and service,19,3.1,1.05,100.0
+RailYatri,App performance and slow loading,17,2.8,2.53,76.5
+RailYatri,App crashes and launch errors,14,2.3,1.79,85.7
+RailYatri,Privacy and data security concerns,10,1.6,1.0,100.0
+RailYatri,Ads and intrusive marketing features,7,1.1,2.0,71.4
+RailYatri,Seat and berth preference issues,7,1.1,2.0,85.7
+Where is my Train,Incorrect train and status information,231,23.2,2.41,74.9
+Where is my Train,Train journey and onboard complaints,43,4.3,1.79,86.0
+Where is my Train,General dissatisfaction,30,3.0,2.77,53.3
+Where is my Train,App crashes and launch errors,15,1.5,1.6,80.0
+Where is my Train,App performance and slow loading,7,0.7,3.71,57.1
+Where is my Train,Tatkal booking and high load failures,4,0.4,2.25,75.0
+Where is my Train,Ads and intrusive marketing features,2,0.2,5.0,0.0
+Where is my Train,Hidden charges and extra fees,2,0.2,5.0,0.0
+Where is my Train,Privacy and data security concerns,2,0.2,3.0,100.0
+Where is my Train,Account login and verification problems,1,0.1,1.0,100.0
+Where is my Train,Poor customer support and service,1,0.1,1.0,100.0
+ixigo Trains,Refund issues and restricted coupons,119,12.1,1.13,100.0
+ixigo Trains,Incorrect train and status information,95,9.7,2.33,78.9
+ixigo Trains,Hidden charges and extra fees,61,6.2,1.95,86.9
+ixigo Trains,General dissatisfaction,47,4.8,2.32,78.7
+ixigo Trains,Tatkal booking and high load failures,33,3.4,1.79,90.9
+ixigo Trains,Payment failures and money deduction,30,3.1,1.13,100.0
+ixigo Trains,Account login and verification problems,17,1.7,2.41,82.4
+ixigo Trains,Ads and intrusive marketing features,17,1.7,1.71,94.1
+ixigo Trains,Poor customer support and service,16,1.6,1.06,100.0
+ixigo Trains,Train journey and onboard complaints,12,1.2,2.08,83.3
+ixigo Trains,App crashes and launch errors,11,1.1,2.64,100.0
+ixigo Trains,Other,10,1.0,4.5,0.0
+ixigo Trains,Seat and berth preference issues,8,0.8,1.75,87.5
+ixigo Trains,App performance and slow loading,7,0.7,1.57,71.4
+ixigo Trains,Privacy and data security concerns,1,0.1,1.0,0.0
