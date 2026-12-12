@@ -42,7 +42,7 @@ What the live app showed for a waitlisted ticket. **Checked on one booking on 12
 - The maximum coupon value is ₹6,000 for 3X and ₹6,500 for 4X.
 - The new trip must start and end near the original stations: within 300 km for flights and 100 km for buses.
 
-The pop-up also links to the full terms, which were not checked.
+ixigo's published [Alternate Travel Plan terms](https://www.ixigo.com/trains/alternate-travel) were read separately, on 12 Dec 2026.
 
 So the app already shows how the refund splits between money and coupon. Three gaps remain:
 
@@ -52,7 +52,7 @@ So the app already shows how the refund splits between money and coupon. Three g
 | **Only the fully waitlisted outcome is on the main screen.** It says the offer applies only if the ticket stays fully waitlisted, but not what happens if it is confirmed, partly confirmed or RAC, or if the user cancels. | 10 reviews are mainly about a refund denied or reduced by a rule. Only 2 describe a partly confirmed ticket with an add-on, so this evidence is thinner |
 | **Key coupon limits sit behind "Read More".** The 7-day limit is on the main screen. Single use, the fixed travel mode, the distance limits and the need to finish the new trip in time are not. | 29 reviews mention coupon limits, and 24 of them also mention the add-on terms |
 
-**One more thing to confirm:** neither the main screen nor the terms pop-up says whether the ₹339 fee is returned. Some reviewers say it wasn't, for example "refunded only the railway fare and kept its additional charges".
+**The add-on fee:** neither the main screen nor the terms pop-up says whether the ₹339 fee is returned. ixigo's published [Alternate Travel Plan terms](https://www.ixigo.com/trains/alternate-travel) do: it is refunded only if IRCTC cancels the train, or if the bus operator cancels a bus booked with the coupon. Some reviewers say theirs wasn't returned, for example "refunded only the railway fare and kept its additional charges".
 
 Some reviews may be older than the current screen, so we can't say that this exact screen led to them.
 
@@ -81,7 +81,13 @@ An **outcome table for this ticket**, on the add-on screen before payment:
 3. **Key coupon limits sit next to the coupon:** new trip finished within 7 days, single use, travel mode fixed.
 4. **A saved copy** stays in the booking and is shown again when a refund is due.
 
-The money and coupon in the fully waitlisted row come from the live app. The other rows, and the whole "fee lost" column, are our reading of the terms and of reviews *(A)*. Payments and legal must confirm them before any build.
+**Where the table comes from:** the money and coupon in the fully waitlisted row come from the live app. These parts follow ixigo's published [Alternate Travel Plan terms](https://www.ixigo.com/trains/alternate-travel):
+
+- **Partly confirmed or RAC:** not eligible for the add-on's refund, so there is no coupon.
+- **Cancelled by you:** not eligible either. IRCTC's cancellation rules decide how much of the fare comes back, so railway charges are not given as an amount.
+- **Add-on fee:** refunded only if IRCTC cancels the train, or if the bus operator cancels a bus booked with the coupon. The table covers neither case, so every row shows the fee as lost.
+
+Payments and legal must still confirm every row before any build.
 
 ## Next: Coupon expiry reminder
 
@@ -191,7 +197,7 @@ The table can be switched off at any stage without changing bookings.
 | Question | Right answer |
 |---|---|
 | If the ticket stays fully waitlisted and you rebook by train, what do you get? | ₹765 in money and a ₹765 coupon |
-| What do you get back if the ticket is confirmed, or only partly confirmed? | No money back if you travel, and no coupon *(A)* |
+| What do you get back if the ticket is confirmed, or only partly confirmed? | No money back if you travel, and no coupon |
 | What are the limits on the coupon? | Finish the new trip within 7 days, single use, travel mode fixed |
 
 4. Ask whether they would buy the add-on after seeing each screen.

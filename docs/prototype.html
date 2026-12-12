@@ -188,7 +188,7 @@
       <div><dt>Based on</dt><dd>982 ixigo Trains reviews</dd></div>
       <div><dt>Status</dt><dd>Concept, not yet tested</dd></div>
     </dl>
-    <p class="small"><b>Illustrative only.</b> The Before add-on screen describes what one live train app showed on 12 December 2026, redrawn in a generic style. That screen doesn't say whether the add-on fee is returned, so “fee lost” is an assumption based on reviews. The refund screens, trip, dates, railway charge, case and reference numbers are made-up examples. This is not a copy of any real app's design.</p>
+    <p class="small"><b>Illustrative only.</b> The Before add-on screen describes what one live train app showed on 12 December 2026, redrawn in a generic style. “Fee lost” follows ixigo's published <a href="https://www.ixigo.com/trains/alternate-travel">Alternate Travel Plan terms</a>: the add-on fee is refunded only if IRCTC cancels the train, or if the bus operator cancels a bus booked with the coupon. The refund screens, trip, dates, railway charge, case and reference numbers are made-up examples. This is not a copy of any real app's design.</p>
   </header>
 
   <section aria-labelledby="problem">
@@ -295,7 +295,7 @@
 <script>
 // ---------- Data ----------
 // Fare, fee and the waitlisted amounts match the add-on screen that was checked. The cancellation charge is made up,
-// and "fee lost" is an assumption based on reviews: the screen doesn't say whether the fee is returned.
+// and "fee lost" follows ixigo's published terms: refunded only if IRCTC cancels the train or the operator cancels a coupon-booked bus.
 const FARE = 765, FEE = 339, CHARGE = 120;
 const CASES = {
   confirmed: { name: "Confirmed", money: 0, coupon: 0, title: "Your ticket is confirmed", sub: "Coach S4, seat 32",
@@ -416,7 +416,7 @@ function afterBooking() {
       + `<div class="block"><div class="row"><b>What you get back for this ticket</b>${mark(1)}</div>
          <div class="row small" style="margin-top:4px"><span>Coupon amounts are for a train</span>${mark(2)}</div>${outcomeTable()}</div>` + outcomeDetail(),
     foot: payButton(),
-    caption: "Tap a row for its details, and scroll inside the phone to read them. Untick the add-on to see what it changes. “Fee lost” is an assumption to confirm.",
+    caption: "Tap a row for its details, and scroll inside the phone to read them. Untick the add-on to see what it changes. “Fee lost” follows ixigo's published terms: the fee is refunded only if IRCTC cancels the train, or the bus operator cancels a bus booked with the coupon.",
   };
 }
 
