@@ -54,7 +54,7 @@ flowchart LR
 
 I split ixigo's 119 refund reviews by reason in a [refund deep-dive](docs/findings.md#refund-deep-dive), then checked what the live app showed on 12 December 2026. The app already shows how a refund splits between money and a coupon, but only for a fully waitlisted ticket, and its headline amount is for flight or bus.
 
-The proposal fills those gaps with **one table before payment**: money back, coupon and add-on fee lost if the ticket is confirmed, partly confirmed or RAC, fully waitlisted, or cancelled. A coupon expiry reminder is a small add-on, and a refund tracker is Phase 2.
+The proposal fills those gaps with **one table before payment**: money back, coupon and add-on fee lost if the ticket is confirmed, partly confirmed or RAC, fully waitlisted, or cancelled. A coupon expiry reminder is a small add-on. Phase 2 is **Late refund help**: the refund's own reference number and, once a refund is late, a one-tap case where ixigo follows up with the bank.
 
 **[Try the live prototype](https://urjanandy23.github.io/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/prototype.html)** to compare before and after ([source](docs/prototype.html)). The [PRD](docs/PRD.md) covers the current state, metrics, an A/B test and a staged rollout, and [RICE](docs/rice.md) shows how the ideas were scored.
 

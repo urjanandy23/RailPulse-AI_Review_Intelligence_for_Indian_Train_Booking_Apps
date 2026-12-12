@@ -96,7 +96,10 @@
   .result .badge svg { width: 28px; height: 28px; }
   .result h3 { margin: 0 0 2px; font-size: 20px; }
 
-  /* Refund tracker */
+  /* Late refund help */
+  .ref { border: 2px solid var(--accent); background: var(--accent-soft); border-radius: 12px; padding: 9px 11px; }
+  .ref strong { display: block; font-size: 19px; letter-spacing: .02em; }
+  .late { color: #a3261b; font-weight: 600; }
   .steps { list-style: none; margin: 6px 0 0; padding: 0; }
   .steps li { position: relative; display: flex; gap: 12px; padding-bottom: 15px; color: var(--soft); }
   .steps li:last-child { padding-bottom: 0; }
@@ -108,6 +111,10 @@
   .steps svg { width: 14px; height: 14px; stroke-width: 3; }
   .steps b { display: block; line-height: 1.3; }
   .steps .done b, .steps .now b { color: var(--ink); }
+  .short .steps { margin: 0; }
+  .short .steps li { padding-bottom: 8px; }
+  .short .steps li:last-child { padding-bottom: 0; }
+  .short .steps li > span:last-child { flex: 1; display: flex; justify-content: space-between; align-items: center; }
 
   /* Terms sheet in the Before flow */
   .sheet { position: absolute; inset: 0; background: #1b151980; display: flex; align-items: flex-end; }
@@ -147,7 +154,7 @@
   <header>
     <h1>Refund outcomes at checkout</h1>
     <p class="lead">See what you would get back in every case, as money or as a coupon, before you pay for an add-on. Tap through the booking to try it.</p>
-    <p class="note"><b>Illustrative only.</b> The Before add-on screen describes what one live train app showed on 12 December 2026, redrawn in a generic style. That screen doesn't say whether the add-on fee is returned, so “fee lost” is an assumption based on reviews. The refund screens, trip, dates, railway charge and reference number are made-up examples. This is not a copy of any real app's design.</p>
+    <p class="note"><b>Illustrative only.</b> The Before add-on screen describes what one live train app showed on 12 December 2026, redrawn in a generic style. That screen doesn't say whether the add-on fee is returned, so “fee lost” is an assumption based on reviews. The refund screens, trip, dates, railway charge, case and reference numbers are made-up examples. This is not a copy of any real app's design.</p>
   </header>
 
   <div class="controls">
@@ -178,7 +185,7 @@
       </article>
       <article>
         <p><strong>37</strong>mainly about late or missing refunds (31.1%)</p>
-        <p class="small">The table can't fix this, so Phase 2 adds a tracker with an expected date and a reference number.</p>
+        <p class="small">14 of them describe chasing support or getting no help. The table can't fix this, so in Phase 2 the app follows up with the bank for the user.</p>
       </article>
       <a class="link" href="https://github.com/urjanandy23/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/blob/main/docs/findings.md#refund-deep-dive">See the refund deep-dive</a>
     </aside>
@@ -205,7 +212,7 @@ const CASES = {
 const VIEWS = { before: "Before", after: "After", compare: "Compare" };
 
 // ---------- What the page is showing now ----------
-const state = { view: "after", ticket: "waitlist", addon: true, terms: false, progress: 2, step: { before: 0, after: 0 } };
+const state = { view: "after", ticket: "waitlist", addon: true, terms: false, progress: 0, step: { before: 0, after: 0 } };
 
 // ---------- Small building blocks ----------
 const ICONS = {
@@ -337,9 +344,9 @@ function afterOutcome() {
     body: result() + `<div class="card"><b>As shown when you booked</b>${breakdown()}</div>`
       + (state.ticket === "partial" ? `<div class="card option">${icon("help")}<span class="small">${CASES.partial.why}</span></div>` : "")
       + button("go", 0, "See the table you accepted", "link"),
-    foot: next ? button("go", 2, next === afterReminder ? "See the coupon reminder" : "Track your refund", "cta") : button("go", 0, "Back to add-ons", "cta"),
+    foot: next ? button("go", 2, next === afterReminder ? "See the coupon reminder" : "Check your refund", "cta") : button("go", 0, "Back to add-ons", "cta"),
     caption: next ? "The refund matches the row the user saw before paying, and they can look back at it."
-                  : "Nothing is due if the user travels, so there is nothing to track. Choose another case to see the tracker.",
+                  : "Nothing is due if the user travels, so there is no refund to follow. Choose another case to see late refund help.",
   };
 }
 
@@ -352,39 +359,45 @@ function afterReminder() {
       <p class="small" style="margin:14px 4px 8px"><b>Messages you would get</b></p>`
       + message("Thu 14 Jan, after chart preparation", "Your coupon is ready", "Claim it, book and finish your new train trip by 21 Jan.")
       + message("Tue 19 Jan, 2 days left", "Your coupon ends on 21 Jan", "The new trip must be finished by then. Any leftover balance is lost."),
-    foot: button("go", 3, "Track your money refund", "cta"),
+    foot: button("go", 3, "Check your money refund", "cta"),
     caption: "A simple reminder. It helps people use the coupon in time, but doesn't change the 7-day limit.",
   };
 }
 
-function afterTracker() {
-  const r = refund(), now = state.progress, done = now === 3;
-  const steps = [
-    [state.ticket === "cancel" ? "Cancelled" : "Cancelled after charting", "14 Jan, 8:10 pm"],
-    ["Refund initiated", "14 Jan, 8:15 pm"],
-    ["Bank processing", "Started 15 Jan, usually 2 to 3 days"],
-    ["Credited", done ? "18 Jan, 11:30 am" : "Expected by Mon 18 Jan"],
-  ].map(([name, detail], i) => {
-    const cls = i < now || done ? "done" : i === now ? "now" : "";
-    return `<li class="${cls}" ${i === now ? 'aria-current="step"' : ""}><span class="dot">${cls === "done" ? icon("check") : ""}</span><span><b>${name}</b><span class="small">${detail}</span></span></li>`;
-  }).join("");
+// A list of steps: those before `now` are done, `now` is in progress
+const stepList = (steps, now) => `<ol class="steps">${steps.map(([name, detail], i) =>
+  `<li class="${i < now ? "done" : i === now ? "now" : ""}" ${i === now ? 'aria-current="step"' : ""}><span class="dot">${i < now ? icon("check") : ""}</span><span><b>${name}</b><span class="small">${detail}</span></span></li>`).join("")}</ol>`;
+
+// state.progress: 0 = on time, 1 = late, 2 = case raised, 3 = bank replied
+function afterLateHelp() {
+  const at = state.progress, done = at === 3;
+  const credited = done ? "21 Jan" : at ? `<span class="late">Late: due 18 Jan</span>` : "Expected by Mon 18 Jan";
+  const help = at === 0 ? `<b>Not there by 18 Jan?</b><p class="small">From 19 Jan you can raise a case here with one tap. We contact the bank for you.</p>`
+    : at === 1 ? `<b>Your refund is late</b><p class="small">Raise a case and we contact the bank for you, using the refund reference number above.</p>`
+    : `<div class="row"><b>Your case</b><span class="chip">${done ? "Resolved" : "Open"}</span></div>`
+      + stepList([["Case raised", "19 Jan · EX-CASE-207"],
+                  [done ? "Bank contacted" : "We are contacting the bank", done ? "19 Jan" : "You don't need to call them"],
+                  ["Bank replied", done ? "Refund found and credited" : "Next update by 21 Jan"]], done ? 3 : 1);
+  const next = [[1, "Demo: skip to 19 Jan"], [2, "Raise a case"], [3, "Demo: the bank replies"], [0, "Replay from the start"]][at];
   return {
-    title: "Refund tracker", tag: "After: Phase 2",
-    body: `<div class="card"><div class="back money" style="margin:0 0 10px">${icon("bank")}<span><b>Money</b><small>To your bank account</small></span><strong>${rupees(r.money)}</strong></div>
-        <div class="row"><span class="small">${done ? "Credited on" : "Expected by"}</span><b>Mon 18 Jan</b></div>
-        <div class="row"><span class="small">Reference number</span><b>EX-4821-0937</b></div></div>
-      <div class="card"><ol class="steps">${steps}</ol></div>`
-      + `<div class="card option">${icon("help")}<span><b>${done ? "Not in your bank account?" : "Not there by 18 Jan?"}</b><br><span class="small">Give your bank the reference number, or contact support from here.</span></span></div>`,
-    foot: button("progress", done ? 0 : now + 1, done ? "Replay the tracker" : "Demo: show the next update", "cta"),
-    caption: "Phase 2 idea: helps users whose normal refund is late, which the outcome table can't do.",
+    title: "Your refund", tag: "After: Phase 2, late refund help",
+    body: `<div class="card"><div class="back money" style="margin:0 0 10px">${icon("bank")}<span><b>Money</b><small>To your bank account</small></span><strong>${rupees(refund().money)}</strong></div>
+        <div class="ref"><span class="small">Refund reference number</span><strong>EX-RFND-0937</strong><span class="small">Not your payment's number (EX-PAY-4821)</span></div></div>
+      <div class="card short">${stepList([["Cancelled", "14 Jan"], ["Sent to your bank", "14 Jan"], ["Credited", credited]], done ? 3 : 2)}</div>
+      <div class="card">${help}</div>`,
+    foot: button("progress", next[0], next[1], "cta"),
+    caption: ["Phase 2 idea. A basic refund status appears to exist already, so this adds the refund's own number and help if it's late.",
+              "Once the expected date passes, one tap raises a case. The user doesn't have to go between the app and the bank.",
+              "The app follows up with the bank, and the user can see where the case is.",
+              "This example ends well. Raising a case doesn't make the bank pay faster, but the user no longer has to chase."][at],
   };
 }
 
-// The screens in each flow. Only outcomes with a refund lead to the reminder or the tracker.
+// The screens in each flow. Only outcomes with a refund lead to the reminder or late refund help.
 function flowSteps(flow) {
   if (flow === "before") return [beforeBooking, beforeOutcome];
   const r = refund();
-  return [afterBooking, afterOutcome, ...(r.coupon ? [afterReminder] : []), ...(r.money ? [afterTracker] : [])];
+  return [afterBooking, afterOutcome, ...(r.coupon ? [afterReminder] : []), ...(r.money ? [afterLateHelp] : [])];
 }
 const lastStep = flow => flowSteps(flow).length - 1;
 

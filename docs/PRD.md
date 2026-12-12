@@ -75,22 +75,35 @@ The money and coupon in the fully waitlisted row come from the live app. The oth
 
 **Small add-on: coupon expiry reminder.** One message when the coupon is ready after chart preparation, and one 2 days before it expires *(A)*. Coupon limits are the main reason in 13 reviews, which supports a reminder but not a larger assistant.
 
-## Phase 2: a better refund tracker
+## Phase 2: Late refund help
 
-The outcome table doesn't help users whose normal refund is late. **37 of the 119 reviews (31.1%)** are mainly about this, and most late-refund reviews (35 of the 43 that mention it) say nothing about add-ons or coupons.
+The outcome table doesn't help users whose normal refund is late. **37 of the 119 reviews (31.1%)** are mainly about this, and **14 of those 37** describe chasing support or getting no help (counted by reading, so approximate).
 
-**Basic refund status appears to exist already**, so this is an improvement and not a new feature. We have not seen the screen itself: *still to be confirmed in the app*.
+**What appears to exist already** *(still to be confirmed in the app; we have not seen the refund screen)*:
 
-- **ixigo's public pages:** the [support page](https://www.ixigo.com/support) explains how to check a refund's status from a booking in My Trips. For transfers from an ixigo money max balance, the [ixigo money page](https://www.ixigo.com/money) says the status and expected date are sent by email, SMS and WhatsApp. (Both read on 12 Dec 2026.)
-- **Reviews:** 3 ixigo reviews describe the app showing a refund as done while the user says the bank had not received it. One mentions a date and another a UTR (bank reference) number.
+- **Refund status:** ixigo's [support page](https://www.ixigo.com/support) explains how to check it from a booking in My Trips.
+- **Expected date:** for transfers from an ixigo money max balance, the [ixigo money page](https://www.ixigo.com/money) says the status and expected date are sent by email, SMS and WhatsApp.
+- **Reference number:** one reviewer saw a UTR (bank reference) number for the refund, but said it was the same as the one for the payment.
 
-| Improvement | What we know so far | To confirm in the app |
-|---|---|---|
-| **What to do if it's late** | The clearest gap. 2 of those 3 reviews describe ixigo and the bank each sending the user to the other | Is there a next step on the status screen once a refund is late? |
-| **Expected date** | Mentioned on ixigo's page for one type of refund. No ixigo review we found mentions seeing one | Is it shown for every refund, inside the app? |
-| **Reference number** | At least one user saw a UTR number, but said it matched the one for the original payment | Is it always shown, and is it the refund's own number? |
+(Both pages read on 12 Dec 2026.)
 
-The evidence is a handful of reviews, so check the live refund screen first. If it already shows all three, Phase 2 should be dropped or narrowed.
+**The gap is what happens once a refund is late.** In 3 ixigo reviews, the app showed the refund as done but the user says the bank had not received it. Two of them say ixigo sent them to the bank and the bank didn't have the money either.
+
+So Phase 2 is an improvement to the existing status, with two parts:
+
+1. **The right reference number.** Show the refund's own number, clearly separate from the payment's UTR.
+2. **One-tap escalation.** Once the expected date passes, the user can raise a case. ixigo follows up with the bank, and the user sees the case status: raised, bank contacted, bank replied.
+
+It doesn't make the bank pay faster. It moves the chasing from the user to ixigo.
+
+**Confirm before building:**
+
+- Is there already a next step on the refund screen once a refund is late?
+- Is a reference number always shown, and is it the refund's own?
+- Is an expected date shown for every refund? The escalation depends on it.
+- Does support already follow up with banks? If so, the work is mainly to make that visible.
+
+Phase 2 scores low on [RICE](rice.md) (1.9, against 23.6 for the outcome table). If the live screen already covers these points, drop it.
 
 ## Out of scope
 
@@ -126,7 +139,7 @@ If the table prevented **20%** *(A)* of the 58 complaints about add-on terms, th
 | 1. Internal | Staff | Amounts in the table match actual refunds in test bookings |
 | 2. Small release | 5% of users, 1 week *(A)* | No errors, and guardrails hold |
 | 3. A/B test | 50% / 50% | The primary metric improves and guardrails hold |
-| 4. Everyone | 100% | Keep tracking the north star; start the refund tracker |
+| 4. Everyone | 100% | Keep tracking the north star; check the live refund screen, then decide on Late refund help |
 
 The table can be switched off at any stage without changing bookings.
 
