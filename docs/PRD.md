@@ -5,6 +5,16 @@
 
 > Review numbers come from [findings.md](findings.md) (finding 4 and the refund deep-dive). They describe what users report in public reviews. We have no internal ixigo data. Anything marked *(A)* is an assumption.
 
+## Roadmap
+
+| When | Feature | RICE | Why here |
+|---|---|---|---|
+| **Now** | Refund outcomes at checkout | 23.6 | Largest group of refund complaints: 58 of 119 |
+| **Next** | Coupon expiry reminder | 6.5 | Fewer complaints (13), but very little work |
+| **Later, only if validated in the app** | Late refund help | 1.5 | Basic refund status appears to exist already, and we haven't seen the live refund screen |
+
+The order follows the [RICE scores](rice.md). Only Reach comes from data. This PRD covers the **Now** feature in detail.
+
 ## Problem
 
 Refunds are the largest pain-point theme in ixigo Trains reviews: **119 of 982 (12.1%)**, with an average rating of **1.13**, all negative.
@@ -73,11 +83,13 @@ An **outcome table for this ticket**, on the add-on screen before payment:
 
 The money and coupon in the fully waitlisted row come from the live app. The other rows, and the whole "fee lost" column, are our reading of the terms and of reviews *(A)*. Payments and legal must confirm them before any build.
 
-**Small add-on: coupon expiry reminder.** One message when the coupon is ready after chart preparation, and one 2 days before it expires *(A)*. Coupon limits are the main reason in 13 reviews, which supports a reminder but not a larger assistant.
+## Next: Coupon expiry reminder
 
-## Phase 2: Late refund help
+One message when the coupon is ready after chart preparation, and one 2 days before it expires *(A)*. Coupon limits are the main reason in 13 reviews, which supports a reminder but not a larger assistant.
 
-The outcome table doesn't help users whose normal refund is late. **37 of the 119 reviews (31.1%)** are mainly about this, and **14 of those 37** describe chasing support or getting no help (counted by reading, so approximate).
+## Later (validate first): Late refund help
+
+The outcome table doesn't help users whose normal refund is late. **37 of the 119 reviews (31.1%)** are mainly about this. 14 of those 37 describe chasing support or getting no help, and **11 of the 14 are train-related** (counted by reading, so approximate).
 
 **What appears to exist already** *(still to be confirmed in the app; we have not seen the refund screen)*:
 
@@ -89,21 +101,21 @@ The outcome table doesn't help users whose normal refund is late. **37 of the 11
 
 **The gap is what happens once a refund is late.** In 3 ixigo reviews, the app showed the refund as done but the user says the bank had not received it. Two of them say ixigo sent them to the bank and the bank didn't have the money either.
 
-So Phase 2 is an improvement to the existing status, with two parts:
+So this is an improvement to the existing status, with two parts:
 
 1. **The right reference number.** Show the refund's own number, clearly separate from the payment's UTR.
 2. **One-tap escalation.** Once the expected date passes, the user can raise a case. ixigo follows up with the bank, and the user sees the case status: raised, bank contacted, bank replied.
 
 It doesn't make the bank pay faster. It moves the chasing from the user to ixigo.
 
-**Confirm before building:**
+**Confirm in the app before building:**
 
 - Is there already a next step on the refund screen once a refund is late?
 - Is a reference number always shown, and is it the refund's own?
 - Is an expected date shown for every refund? The escalation depends on it.
 - Does support already follow up with banks? If so, the work is mainly to make that visible.
 
-Phase 2 scores low on [RICE](rice.md) (1.9, against 23.6 for the outcome table). If the live screen already covers these points, drop it.
+It scores lowest on [RICE](rice.md) (1.5). If the live screen already covers these points, drop it.
 
 ## Out of scope
 
@@ -139,7 +151,7 @@ If the table prevented **20%** *(A)* of the 58 complaints about add-on terms, th
 | 1. Internal | Staff | Amounts in the table match actual refunds in test bookings |
 | 2. Small release | 5% of users, 1 week *(A)* | No errors, and guardrails hold |
 | 3. A/B test | 50% / 50% | The primary metric improves and guardrails hold |
-| 4. Everyone | 100% | Keep tracking the north star; check the live refund screen, then decide on Late refund help |
+| 4. Everyone | 100% | Keep tracking the north star; start the coupon expiry reminder |
 
 The table can be switched off at any stage without changing bookings.
 
@@ -166,12 +178,33 @@ The table can be switched off at any stage without changing bookings.
 
 **Open question:** for a partly confirmed ticket, what exactly does each passenger get back, and by when must they cancel?
 
-## User interview insights
+## Planned validation
 
-*(To be filled in after interviews.)*
+**No interviews have been done yet.** Before building, talk to **5 people** who were offered the add-on for a waitlisted ticket: a mix of some who bought it and some who skipped it. About 20 minutes each.
 
-| Participant | What they said | What it means for the feature |
-|---|---|---|
-| | | |
-| | | |
-| | | |
+**What we want to learn:** do people understand what they would get back, and does the outcome table explain it better than the current screen?
+
+1. Ask what they remember about the add-on, and why they bought or skipped it.
+2. Show the "Before" and "After" screens from the [prototype](prototype.html). Change which one comes first from person to person, because the first screen can teach the answers to the second.
+3. For each screen, ask them to answer in their own words, without help:
+
+| Question | Right answer |
+|---|---|
+| If the ticket stays fully waitlisted and you rebook by train, what do you get? | ₹765 in money and a ₹765 coupon |
+| What do you get back if the ticket is confirmed, or only partly confirmed? | No money back if you travel, and no coupon *(A)* |
+| What are the limits on the coupon? | Finish the new trip within 7 days, single use, travel mode fixed |
+
+4. Ask whether they would buy the add-on after seeing each screen.
+5. If they have had a late refund, ask what the app showed and what they did next. This helps decide on Late refund help.
+
+**What we would do with the results** *(cut-offs are assumptions)*:
+
+| If we see… | Then… |
+|---|---|
+| At least 4 of 5 understand the table, and fewer understand the current screen | Go ahead to the A/B test |
+| At least 4 of 5 already understand the current screen | This disagrees with the reviews, which may be about an older screen. Don't build the full table. Check recent reviews and support contacts first |
+| People misread the table too | Redesign it and test with 5 more people |
+| People understand the terms but still find them unfair | A clearer screen won't fix that. Take the coupon rules to the business as a separate question |
+| People mostly raise another refund problem, such as late refunds | Check support data, then re-score the roadmap |
+
+Five interviews can show where people get confused, but not how common it is. If they disagree with the 119 reviews, neither side wins by default: support data decides. Notes will be kept without names or booking details.

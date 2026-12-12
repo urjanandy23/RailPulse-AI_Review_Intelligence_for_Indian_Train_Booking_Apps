@@ -425,8 +425,8 @@ The proposal is for ixigo Trains, so it starts from that app's largest pain-poin
 | Main reason | Reviews | Idea |
 |---|---|---|
 | Add-on terms differed from what the user expected | 58 (48.7%) | A. Refund outcomes at checkout |
-| Refund late or not received | 37 (31.1%) | B. Late refund help (Phase 2) |
-| Coupon limits | 13 (10.9%) | C. Coupon expiry reminder (small add-on) |
+| Refund late or not received | 37 (31.1%) | C. Late refund help (later, validate first) |
+| Coupon limits | 13 (10.9%) | B. Coupon expiry reminder (next) |
 | Refund denied or reduced by a rule | 10 (8.4%) | Covered by extra rows in A |
 | Other | 1 (0.8%) | |
 
@@ -436,7 +436,7 @@ The first idea was a "refund preview" showing what you would get back before pay
 
 So the feature was narrowed to what is still missing: the train amounts first (the headline amount is for flight or bus), every outcome and not just the fully waitlisted one, and the key coupon limits on the main screen. It was renamed **Refund outcomes at checkout**. The lesson: check the live product before proposing a feature, because reviews don't show what the app already does.
 
-Phase 2 was narrowed for the same reason. It began as a refund tracker with a status, dates and a reference number. ixigo's public pages and a few reviews suggest that all three already exist in some form, although we haven't seen the refund screen itself. What is clearly missing is help once a refund is late, so it became **Late refund help**: the refund's own reference number (not the payment's), and a one-tap case where ixigo follows up with the bank and the user sees the case status.
+The second idea was narrowed for the same reason. It began as a refund tracker with a status, dates and a reference number. ixigo's public pages and a few reviews suggest that all three already exist in some form, although we haven't seen the refund screen itself. What is clearly missing is help once a refund is late, so it became **Late refund help**: the refund's own reference number (not the payment's), and a one-tap case where ixigo follows up with the bank and the user sees the case status.
 
 ### How RICE works, with our scores
 
@@ -445,21 +445,21 @@ Phase 2 was narrowed for the same reason. It began as a refund tracker with a st
 | Idea | Reach | Impact | Confidence | Effort | Score |
 |---|---|---|---|---|---|
 | **A. Refund outcomes at checkout** | 59 | 1 | 80% | 2 | **23.6** |
-| B. Late refund help | 14 | 0.5 | 80% | 3 | 1.9 |
-| C. Coupon expiry reminder | 13 | 0.5 | 50% | 0.5 | 6.5 |
+| B. Coupon expiry reminder | 13 | 0.5 | 50% | 0.5 | 6.5 |
+| C. Late refund help | 11 | 0.5 | 80% | 3 | 1.5 |
 | D. Coupon assistant (dropped) | 13 | 1 | 50% | 3 | 2.2 |
 
 - **Reach** is the only part based on data: reviews mainly about the problem, per 1,000 ixigo Trains reviews. Using reviews to stand in for users is itself an assumption.
 - **Impact, Confidence and Effort** are assumptions, explained one by one in [rice.md](rice.md).
 - The original refund preview scored 48.8. The new score is lower because the app already does part of the job, so the Impact was cut from 2 to 1.
-- Late refund help scored 10.1 as a refund tracker. Reach fell from 38 to 14, because only 14 of the 37 late-refund reviews describe chasing support or getting no help. Impact fell from 1 to 0.5, because basic status appears to exist already.
+- Late refund help scored 10.1 as a refund tracker. Reach fell from 38 to 11: only 14 of the 37 late-refund reviews describe chasing support or getting no help, and 3 of those are about flights or food orders. Impact fell from 1 to 0.5, because basic status appears to exist already.
 
-A stays first in every case tested in [rice.md](rice.md). **By score alone, B is now last.** It stays as Phase 2 because it is the only idea for users whose refund is late, but it should go ahead only if the live refund screen confirms the gap.
+A stays first in every case tested in [rice.md](rice.md). **The roadmap follows the scores:** now A, next B, and later C. C stays on the list because it is the only idea for users whose refund is late, but it should go ahead only if the live refund screen confirms the gap.
 
 ### What was produced
 
-- **[prototype.html](prototype.html):** a clickable before and after flow. "Before" describes the live add-on screen in a generic style. "After" shows the outcome table, the coupon reminder and Late refund help (Phase 2), with the review numbers behind each choice. The refund screens, dates, charges and case details are made-up examples.
-- **[PRD.md](PRD.md):** the problem, current state, solution, metrics, A/B test, rollout, stakeholders and risks.
+- **[prototype.html](prototype.html):** a clickable before and after flow. "Before" describes the live add-on screen in a generic style. "After" shows the outcome table, the coupon reminder (next) and Late refund help (later), with the review numbers behind each choice. The refund screens, dates, charges and case details are made-up examples.
+- **[PRD.md](PRD.md):** the roadmap, problem, current state, solution, metrics, A/B test, rollout, stakeholders and risks, plus a plan for 5 user interviews. The interviews have not been done yet. The plan says what to do if they disagree with the reviews.
 
 ### Two choices in the A/B test
 
@@ -564,5 +564,5 @@ A stays first in every case tested in [rice.md](rice.md). **By score alone, B is
 - Add a `feature_request` category and re-tag.
 - Collect reviews over several months, so that trends can be shown.
 - Check a sample of the reviews where both models agreed, to see how often both are wrong.
-- Interview users about refunds and add-ons, and fill in the PRD's insights section.
+- Run the 5 interviews planned in the [PRD](PRD.md#planned-validation).
 - Test the outcome table with users, then check the live refund screen before deciding on Late refund help.

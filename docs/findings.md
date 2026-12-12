@@ -99,12 +99,12 @@ Finding 4 shows that refunds are ixigo Trains' largest pain point. This section 
 - **ixigo: add-on terms come first.** Nearly half of its refund reviews are mainly about a paid add-on that gave less than the user expected, or in another form. About 15 of these 58 name the add-on without saying what went wrong (counted by reading). Without them it is 43, still more than the 37 about late refunds, but the gap is small.
 - **Coupon limits rarely stand alone.** Of the 29 ixigo reviews that mention them, 24 also mention the add-on terms.
 - **Partly confirmed tickets come up rarely.** Only 2 ixigo reviews describe an add-on that paid nothing because part of the ticket was confirmed (counted by reading).
-- **Late refunds are a separate group.** 35 of the 43 ixigo reviews that mention them say nothing about add-ons or coupons. 5 of the 37 with this main reason are about flights, hotels, buses or food, not trains. 14 of the 37 describe chasing support or getting no help (counted by reading each review once, so approximate).
+- **Late refunds are a separate group.** 35 of the 43 ixigo reviews that mention them say nothing about add-ons or coupons. 5 of the 37 with this main reason are about flights, hotels, buses or food, not trains. 14 of the 37 describe chasing support or getting no help, and 11 of those 14 are train-related (counted by reading each review once, so approximate).
 - **RailYatri's order is different.** Late or missing refunds lead (56.7%), and its add-on complaints are often about paid "free cancellation".
 
 ### What this means for the product
 
-For ixigo Trains, the numbers support leading with **Refund outcomes at checkout**: one table, before payment, showing money back, coupon and add-on fee lost for every outcome. Help with late refunds is Phase 2, and coupon limits support only a simple expiry reminder. See the [PRD](PRD.md), which also describes what the live app showed on 12 December 2026.
+For ixigo Trains, the numbers support leading with **Refund outcomes at checkout**: one table, before payment, showing money back, coupon and add-on fee lost for every outcome. Coupon limits support a simple expiry reminder next. Help with late refunds comes later, and only if the gap is confirmed in the live app. See the [PRD](PRD.md), which also describes what the live app showed on 12 December 2026.
 
 ### Short excerpts
 
