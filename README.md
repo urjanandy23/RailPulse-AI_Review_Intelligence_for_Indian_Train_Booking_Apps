@@ -24,7 +24,7 @@ Accuracy was measured with **model-assisted labelling with human adjudication**:
 | RailYatri | 617 | 2.63 | Incorrect train and status information | 14.6% |
 | ixigo Trains | 982 | 3.40 | Refund issues and restricted coupons | 12.1% |
 
-**Read more:** [Findings](docs/findings.md) · [PRD](docs/PRD.md) · [Live prototype](https://urjanandy23.github.io/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/prototype.html) · [Accuracy results](docs/eval_results.md) · [Full explanation](docs/EXPLAINED.md)
+**Read more:** [Findings](docs/findings.md) · [PRD](docs/PRD.md) · [PRD (PDF)](docs/RailPulse_PRD.pdf) · [Live prototype](https://urjanandy23.github.io/RailPulse-AI_Review_Intelligence_for_Indian_Train_Booking_Apps/prototype.html) · [Accuracy results](docs/eval_results.md) · [Full explanation](docs/EXPLAINED.md)
 
 **On this page:** [How it works](#how-it-works) · [Key findings](#key-findings) · [Dashboard](#dashboard) · [Method](#method-in-detail) · [Product process](#product-process) · [Decisions](#key-decisions-and-trade-offs) · [What I learned](#what-i-learned) · [Repository](#repository-structure) · [Run it](#run-it-yourself)
 
@@ -294,6 +294,7 @@ More: [EXPLAINED.md, section 7](docs/EXPLAINED.md#7-design-decisions)
 │   ├── eval_results.md        Accuracy results and example errors
 │   ├── rice.md                How the ideas were scored
 │   ├── PRD.md                 Product requirements for the lead feature
+│   ├── RailPulse_PRD.pdf      The PRD as a PDF
 │   ├── prototype.html         Interactive prototype, in one file
 │   └── *.png, *.jpeg          Confusion matrix and dashboard screenshots
 ├── powerbi/
